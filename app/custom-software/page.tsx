@@ -6,12 +6,20 @@ import { useState, useRef } from "react";
 import Link from "next/link"; // ✅ FIXED POSITION
 
 /* ================= ANIMATIONS ================= */
-const fadeUp = {
-  hidden: { opacity: 0, y: 60 },
+import type { Variants } from "framer-motion";
+
+const fadeUp: Variants = {
+  hidden: {
+    opacity: 0,
+    y: 40,
+  },
   show: {
     opacity: 1,
     y: 0,
-    transition: { duration: 0.7, ease: "easeOut" },
+    transition: {
+      duration: 0.8,
+      ease: [0.25, 0.1, 0.25, 1],
+    },
   },
 };
 
