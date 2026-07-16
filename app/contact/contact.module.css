@@ -1,0 +1,372 @@
+.hero {
+  position: relative;
+  background: #000;
+  color: #fff;
+  padding: 140px 20px 100px;
+  overflow: hidden;
+}
+
+/* ===== BACKGROUND GLOW ===== */
+.bg {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+      circle at 20% 30%,
+      rgba(245, 197, 24, 0.15),
+      transparent 40%
+    ),
+    radial-gradient(
+      circle at 80% 70%,
+      rgba(245, 197, 24, 0.08),
+      transparent 50%
+    );
+  z-index: 0;
+}
+
+/* subtle grid texture */
+.bg::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+                    linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+/* ===== CONTENT ===== */
+.container {
+  position: relative;
+  z-index: 2;
+  max-width: 900px;
+  margin: auto;
+  text-align: center;
+}
+
+/* LABEL */
+.label {
+  font-size: 12px;
+  letter-spacing: 2px;
+  color: #f5c518;
+  margin-bottom: 20px;
+  display: inline-block;
+}
+
+/* HEADING */
+.heading {
+  font-size: 56px;
+  line-height: 1.2;
+  font-weight: 600;
+  margin-bottom: 20px;
+}
+
+/* GOLD GRADIENT TEXT */
+.heading span {
+  background: linear-gradient(90deg, #f5c518, #ffd95e);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* SUBTEXT */
+.subtext {
+  color: #aaa;
+  font-size: 16px;
+  max-width: 600px;
+  margin: 0 auto;
+  line-height: 1.7;
+}
+
+/* ===== SCROLL INDICATOR ===== */
+.scroll {
+  margin-top: 60px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  color: #f5c518;
+  font-size: 12px;
+  letter-spacing: 2px;
+}
+
+.line {
+  width: 1px;
+  height: 50px;
+  background: linear-gradient(to bottom, #f5c518, transparent);
+  margin-top: 10px;
+  animation: scrollAnim 1.8s infinite;
+}
+
+/* ANIMATION */
+@keyframes scrollAnim {
+  0% {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  50% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 768px) {
+  .heading {
+    font-size: 40px;
+  }
+
+  .hero {
+    padding: 140px 20px 100px;
+  }
+}
+
+
+/* ===== FORM SECTION ===== */
+/* ================= SECTION ================= */
+.formSection {
+  background: #050505;
+  padding: 100px 20px;
+}
+
+/* ================= WRAPPER ================= */
+.wrapper {
+  max-width: 1100px;
+  margin: auto;
+
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  align-items: center;
+}
+
+/* ================= FORM BOX (GLASS) ================= */
+.formBox {
+  padding: 40px 35px;
+  border-radius: 16px;
+
+  background: rgba(255,255,255,0.02);
+  backdrop-filter: blur(16px);
+
+  border: 1px solid rgba(255,255,255,0.06);
+
+  box-shadow: 0 20px 60px rgba(0,0,0,0.6);
+}
+
+/* ================= INPUT ================= */
+.inputWrap {
+  position: relative;
+  margin-bottom: 28px;
+}
+
+.inputWrap input,
+.inputWrap textarea {
+  width: 100%;
+  background: transparent;
+  border: none;
+  outline: none;
+
+  color: #fff;
+  font-size: 15px;
+
+  padding: 10px 0;
+}
+
+/* LABEL */
+.inputWrap label {
+  position: absolute;
+  top: 10px;
+  left: 0;
+
+  font-size: 13px;
+  color: #666;
+
+  transition: 0.25s ease;
+}
+
+/* FLOAT */
+.inputWrap input:focus + label,
+.inputWrap textarea:focus + label,
+.active label {
+  top: -8px;
+  font-size: 11px;
+  color: #c9a86a;
+}
+
+/* LINE */
+.lineInput {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+
+  width: 100%;
+  height: 1px;
+
+  background: rgba(255,255,255,0.08);
+  transition: 0.25s;
+}
+
+/* ACTIVE LINE */
+.inputWrap input:focus ~ .lineInput,
+.inputWrap textarea:focus ~ .lineInput {
+  background: #c9a86a;
+}
+
+/* ================= TEXTAREA ================= */
+.inputWrap textarea {
+  min-height: 90px;
+  resize: none;
+  margin-top: 10px;
+}
+
+.inputWrap textarea + label {
+  top: 10px;
+}
+
+/* ================= SERVICES ================= */
+.services {
+  margin: 20px 0 25px;
+}
+
+.services h4 {
+  font-size: 12px;
+  color: #999;
+  margin-bottom: 10px;
+}
+
+/* GRID */
+.serviceGrid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* CHIP */
+.serviceGrid button {
+  padding: 8px 14px;
+  border-radius: 999px;
+
+  border: 1px solid rgba(255,255,255,0.08);
+  background: transparent;
+
+  color: #aaa;
+  font-size: 12px;
+
+  transition: 0.2s;
+}
+
+/* HOVER */
+.serviceGrid button:hover {
+  border-color: #c9a86a;
+  color: #fff;
+}
+
+/* ACTIVE */
+.activeService {
+  border-color: #c9a86a;
+  color: #fff !important;
+  background: rgba(201,168,106,0.08);
+}
+
+/* ================= BUTTON ================= */
+.submit {
+  margin-top: 15px;
+  width: 100%;
+  height: 48px;
+
+  border-radius: 999px;
+  border: 1px solid rgba(255,255,255,0.1);
+
+  background: transparent;
+  color: #fff;
+
+  font-size: 14px;
+  cursor: pointer;
+
+  transition: 0.25s;
+}
+
+/* HOVER */
+.submit:hover {
+  background: #c9a86a;
+  color: #000;
+  border-color: #c9a86a;
+}
+
+
+/* ================= LEFT CONTENT ================= */
+.content {
+  max-width: 480px;
+}
+
+/* SMALL LABEL */
+.small {
+  font-size: 11px;
+  letter-spacing: 2px;
+  color: #c9a86a;
+  margin-bottom: 18px;
+  display: inline-block;
+}
+
+/* HEADING */
+.content h2 {
+  font-size: 40px;
+  line-height: 1.25;
+  font-weight: 500;
+  margin-bottom: 18px;
+  color: #fff;
+}
+
+/* GOLD ACCENT */
+.content h2 span {
+  color: #c9a86a;
+}
+
+/* TEXT */
+.content p {
+  font-size: 14px;
+  line-height: 1.7;
+  color: #888;
+  margin-bottom: 28px;
+}
+
+/* POINTS */
+.points {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* POINT ITEM */
+.points div {
+  font-size: 14px;
+  color: #ccc;
+  position: relative;
+  padding-left: 18px;
+}
+
+/* MINIMAL BULLET */
+.points div::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 8px;
+
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+
+  background: #c9a86a;
+}
+
+/* HOVER SUBTLE EFFECT */
+.points div:hover {
+  color: #fff;
+}
+
+/* ================= RESPONSIVE ================= */
+@media (max-width: 900px) {
+  .wrapper {
+    grid-template-columns: 1fr;
+  }
+}
