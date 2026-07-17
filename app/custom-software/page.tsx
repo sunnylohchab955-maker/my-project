@@ -8,7 +8,8 @@ import Link from "next/link"; // ✅ FIXED POSITION
 /* ================= ANIMATIONS ================= */
 import type { Variants } from "framer-motion";
 
-const fadeUp: Variants = {
+
+const fadeUp = {
   hidden: {
     opacity: 0,
     y: 40,
@@ -18,10 +19,10 @@ const fadeUp: Variants = {
     y: 0,
     transition: {
       duration: 0.8,
-      ease: [0.25, 0.1, 0.25, 1],
+      ease: "easeOut",
     },
   },
-};
+} satisfies Variants;
 
 export default function WebDesignPage() {
   const [open, setOpen] = useState<number | null>(null);

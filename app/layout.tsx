@@ -16,7 +16,7 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "Levion",
+  title: "LeviconX | Web Design & Devlopment",
   description: "Creative Agency",
 };
 

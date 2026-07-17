@@ -1,4 +1,8 @@
+"use client";
+
 import Header from "./components/Header";
+import { motion } from "framer-motion";
+import styles from "./page.module.css";
 
 
 const brands = [
@@ -137,95 +141,84 @@ export default function Home() {
 
         </section>
 
-        
+         </main>
 
-        {/* SCROLL */}
+        {/* Services we offer   */}
 
-        <div className="scrollDown">
+ {/* ================= TYPES ================= */}
+<section className={styles.types}>
+  <div className={styles.typesWrap}>
 
-          <span></span>
+    <motion.h2
+      initial={{ opacity: 0, y: 40 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.6 }}
+    >
+      Services We Offer
+    </motion.h2>
 
-        </div>
+    <div className={styles.typeList}>
+      {[
+        {
+          title: "eCommerce Stores",
+          desc: "Conversion-focused stores designed to maximize revenue and user experience.",
+          img: "/web/ecommerce.jpg",
+          link: "/services/ecommerce",
+        },
+        {
+          title: "Business Websites",
+          desc: "Professional websites that build credibility and convert visitors into clients.",
+          img: "/web/business.jpg",
+          link: "/services/business",
+        },
+        {
+          title: "Landing Pages",
+          desc: "High-performance landing pages built for marketing campaigns and ads.",
+          img: "/web/landing.jpg",
+          link: "/services/landing",
+        },
+        {
+          title: "Website Redesign",
+          desc: "Modern upgrades that improve performance, UX & brand feel.",
+          img: "/web/redesign.jpg",
+          link: "/services/redesign",
+        },
+      ].map((item, i) => (
+        <motion.a
+          key={i}
+          href={item.link}
+          className={styles.typeRow}
 
+          /* 🔥 ENTRY ANIMATION */
+          initial={{ opacity: 0, y: 60 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
 
-<section className="featured">
+          transition={{
+            duration: 0.6,
+            ease: "easeOut",
+            delay: i * 0.12, /* stagger effect */
+          }}
+        >
 
-  <div className="sectionHeading">
+          <div className={styles.rowContent}>
+            <h3>{item.title}</h3>
+            <p>{item.desc}</p>
+          </div>
 
-    <span>Selected Work</span>
+          <div className={styles.rowImage}>
+            <img src={item.img} alt={item.title} />
+          </div>
 
-    <h2>
-      Building brands that
-      <br />
-      people remember.
-    </h2>
+          <div className={styles.arrowCircle}>
+            <span>→</span>
+          </div>
 
-  </div>
-
-  <div className="projectGrid">
-
-    <a href="#" className="projectCard">
-
-      <div className="projectImage image1"></div>
-
-      <div className="projectContent">
-
-        <div>
-
-          <h3>Luxury Real Estate</h3>
-
-          <p>Website • Branding</p>
-
-        </div>
-
-        <span>↗</span>
-
-      </div>
-
-    </a>
-
-    <a href="#" className="projectCard">
-
-      <div className="projectImage image2"></div>
-
-      <div className="projectContent">
-
-        <div>
-
-          <h3>AI SaaS Platform</h3>
-
-          <p>UI / UX • Development</p>
-
-        </div>
-
-        <span>↗</span>
-
-      </div>
-
-    </a>
-
-    <a href="#" className="projectCard">
-
-      <div className="projectImage image3"></div>
-
-      <div className="projectContent">
-
-        <div>
-
-          <h3>Ecommerce Brand</h3>
-
-          <p>Shopify • CRO</p>
-
-        </div>
-
-        <span>↗</span>
-
-      </div>
-
-    </a>
+        </motion.a>
+      ))}
+    </div>
 
   </div>
-
 </section>
 
 
@@ -256,90 +249,10 @@ export default function Home() {
 
 </section>
 
+{/* ================= ABOUT ================= */}
 
-{/* ================= ABOUT US ================= */}
 
-<section className="about">
-  <div className="container">
-
-    <div className="aboutGrid">
-
-      {/* Left Content */}
-
-      <div className="aboutContent">
-
-        <span className="sectionTag">
-          ABOUT LEVICONX
-        </span>
-
-        <h2 className="aboutTitle">
-          Building Digital Experiences That Drive Business Growth
-        </h2>
-
-        <p className="aboutText">
-          At <strong>LeviconX</strong>, we craft premium websites that combine
-          creativity, strategy, and cutting-edge technology. Every website is
-          designed to deliver exceptional user experiences, lightning-fast
-          performance, and measurable business growth.
-        </p>
-
-        <p className="aboutText">
-          Whether you're launching a startup, growing your business, or
-          redesigning your online presence, we build websites that help brands
-          stand out, engage customers, and convert visitors into loyal clients.
-        </p>
-
-        <div className="featureGrid">
-
-          <div className="featureCard">
-            <span>🚀</span>
-            <h4>Performance</h4>
-            <p>Fast, optimized websites built for speed.</p>
-          </div>
-
-          <div className="featureCard">
-            <span>🎨</span>
-            <h4>Premium Design</h4>
-            <p>Modern UI/UX crafted for your brand.</p>
-          </div>
-
-          <div className="featureCard">
-            <span>📱</span>
-            <h4>Responsive</h4>
-            <p>Perfect experience on every device.</p>
-          </div>
-
-          <div className="featureCard">
-            <span>🔍</span>
-            <h4>SEO Ready</h4>
-            <p>Built to rank higher on search engines.</p>
-          </div>
-
-        </div>
-
-        <a href="/contact" className="aboutBtn">
-          Let's Build Together →
-        </a>
-
-      </div>
-
-      {/* Right Image */}
-
-      <div className="aboutImage">
-
-        <img
-          src="/images/about.png"
-          alt="LeviconX Web Design"
-        />
-
-      </div>
-
-    </div>
-
-  </div>
-</section>
-
-      </main>
+     
 
       
     </>
