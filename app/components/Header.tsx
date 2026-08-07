@@ -1,256 +1,376 @@
-
 "use client";
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import styles from "./header.module.css";
+import Button from "./Button/button";
+
+const featureCards = [
+  {
+    title: "Web Design",
+    description: "Premium UI/UX experiences crafted to grow your business.",
+    href: "/website-design",
+  },
+  {
+    title: "Development",
+    description: "Modern websites and web apps built for performance.",
+    href: "/development",
+  },
+  {
+    title: "Marketing",
+    description: "SEO, Google Ads and growth strategies that convert.",
+    href: "/marketing",
+  },
+];
 
 
-const services = {
-  Development: [
-    {
-      href: "/website",
-      title: "Website design",
-      desc: "Modern UI/UX websites",
-      icon: (
-        <svg viewBox="0 0 24 24" fill="none">
-          <rect x="3" y="4" width="18" height="14" rx="2" stroke="currentColor" strokeWidth="1.5" />
-          <line x1="3" y1="8" x2="21" y2="8" stroke="currentColor" strokeWidth="1.5" />
-        </svg>
-      ),
-    },
-    {
-      href: "/custom-software",
-      title: "Custom software",
-      desc: "Bespoke solutions",
-      icon: (
-        <svg viewBox="0 0 24 24" fill="none">
-          <path d="M8 6l-4 6 4 6M16 6l4 6-4 6" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-        </svg>
-      ),
-    },
-    {
-      href: "/app-development",
-      title: "App development",
-      desc: "iOS / Android apps",
-      icon: (
-        <svg viewBox="0 0 24 24" fill="none">
-          <rect x="7" y="3" width="10" height="18" rx="2" stroke="currentColor" strokeWidth="1.5" />
-          <circle cx="12" cy="17" r="1" fill="currentColor" />
-        </svg>
-      ),
-    },
-  ],
-  Marketing: [
-    {
-      href: "/seo",
-      title: "SEO",
-      desc: "Search optimization",
-      icon: (
-        <svg viewBox="0 0 24 24" fill="none">
-          <circle cx="11" cy="11" r="6" stroke="currentColor" strokeWidth="1.5" />
-          <line x1="16.5" y1="16.5" x2="21" y2="21" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
-        </svg>
-      ),
-    },
-    {
-      href: "/google-ads",
-      title: "Google ads",
-      desc: "PPC campaigns",
-      icon: (
-        <svg viewBox="0 0 24 24" fill="none">
-          <path d="M4 20l6-12 4 8 6-12" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-        </svg>
-      ),
-    },
-    {
-      href: "/meta-ads",
-      title: "Meta ads",
-      desc: "Social advertising",
-      icon: (
-        <svg viewBox="0 0 24 24" fill="none">
-          <path d="M4 14c2-6 6-6 8 0s6 6 8 0" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
-        </svg>
-      ),
-    },
-  ],
-  Creative: [
-    {
-      href: "/product-shoot",
-      title: "Product shoot",
-      desc: "High-quality visuals",
-      icon: (
-        <svg viewBox="0 0 24 24" fill="none">
-          <rect x="3" y="7" width="18" height="12" rx="2" stroke="currentColor" strokeWidth="1.5" />
-          <circle cx="12" cy="13" r="3" stroke="currentColor" strokeWidth="1.5" />
-        </svg>
-      ),
-    },
-  ],
-};
 
 const navLinks = [
-  { href: "/", label: "Home" },
-  { href: "/portfolio", label: "Work" },
+  {
+    label: "Home",
+    href: "/",
+  },
+  {
+    label: "Work",
+    href: "/portfolio",
+  },
+  {
+    label: "About",
+    href: "/about",
+  },
 ];
-
-const trailingLinks = [
-  { href: "/about", label: "About" },
-  { href: "/blog", label: "Blog" },
-  { href: "/contact", label: "Contact" },
-];
-
-function LogoMark() {
-  return (
-    <svg viewBox="0 0 40 40" className={styles.logoMark} aria-hidden="true">
-      <g fill="none" stroke="currentColor" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round">
-        <path d="M 20.4,13.6 A 9,9 0 1,1 20.4,26.4" />
-        <path d="M 20.4,13.6 L 34,26.4" />
-        <path d="M 20.4,26.4 L 34,13.6" />
-      </g>
-    </svg>
-  );
-}
 
 export default function Header() {
   const [scrolled, setScrolled] = useState(false);
+
   const [mobileOpen, setMobileOpen] = useState(false);
+
   const [mobileServicesOpen, setMobileServicesOpen] = useState(false);
 
+  const [darkMode, setDarkMode] = useState(true);
+
   useEffect(() => {
-    const handleScroll = () => setScrolled(window.scrollY > 40);
-    handleScroll();
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
+    const onScroll = () => {
+      setScrolled(window.scrollY > 40);
+    };
+
+    onScroll();
+
+    window.addEventListener("scroll", onScroll);
+
+    return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
   useEffect(() => {
     document.body.style.overflow = mobileOpen ? "hidden" : "";
+
     return () => {
       document.body.style.overflow = "";
     };
   }, [mobileOpen]);
 
-  return (
-    <header className={`${styles.header} ${scrolled ? styles.scrolled : ""}`}>
-      <div className={styles.container}>
-        <Link href="/" className={styles.logo} aria-label="LeviconX home">
-  <Image
-    src="/Logi-white.png"
-    alt="LeviconX Logo"
-    width={220}
-    height={120}
-    priority
-    className={styles.logoImage}
-  />
-</Link>
+  const toggleTheme = () => {
+    setDarkMode((prev) => !prev);
+  };
 
-        <nav className={styles.nav} aria-label="Primary">
-          {navLinks.map((link) => (
-            <Link key={link.href} href={link.href} className={styles.navLink}>
-              {link.label}
+  return (
+    <header
+      className={`${styles.header} ${
+        scrolled ? styles.scrolled : ""
+      }`}
+    >
+      <div className={styles.container}>
+        {/* LOGO */}
+
+        <Link
+          href="/"
+          className={styles.logo}
+          aria-label="LeviconX"
+        >
+          <Image
+            src="/new.png"
+            alt="LeviconX"
+            width={280}
+            height={100}
+            priority
+            className={styles.logoImage}
+          />
+        </Link>
+
+        {/* DESKTOP NAVIGATION */}
+
+        <nav
+          className={styles.nav}
+          aria-label="Primary Navigation"
+        >
+          {navLinks.slice(0, 2).map((item) => (
+            <Link
+              key={item.href}
+              href={item.href}
+              className={styles.navLink}
+            >
+              {item.label}
             </Link>
           ))}
+
+          {/* SERVICES */}
 
           <div className={styles.megaParent}>
-            <Link href="/services" className={styles.navLink}>
-              Services
-              <svg className={styles.chevron} viewBox="0 0 12 12" fill="none">
-                <path d="M3 4.5L6 7.5L9 4.5" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round" />
-              </svg>
-            </Link>
+  <button className={styles.navButton}>
+    Services
 
-            <div className={styles.megaMenu}>
-              <div className={styles.megaGrid}>
-                {Object.entries(services).map(([category, items]) => (
-                  <div key={category} className={styles.megaCol}>
-                    <h4>{category}</h4>
-                    {items.map((item) => (
-                      <Link key={item.href} href={item.href} className={styles.megaItem}>
-                        <span className={styles.megaIcon}>{item.icon}</span>
-                        <span>
-                          <h5>{item.title}</h5>
-                          <p>{item.desc}</p>
-                        </span>
-                      </Link>
-                    ))}
-                  </div>
-                ))}
-              </div>
-            </div>
+    <svg
+      className={styles.chevron}
+      viewBox="0 0 12 12"
+      fill="none"
+    >
+      <path
+        d="M3 4.5L6 7.5L9 4.5"
+        stroke="currentColor"
+        strokeWidth="1.4"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  </button>
+
+  <div className={styles.megaMenu}>
+    {/* FEATURE CARDS */}
+
+    <div className={styles.featureGrid}>
+      {featureCards.map((card) => (
+        <Link
+          key={card.title}
+          href={card.href}
+          className={styles.featureCard}
+        >
+          <div className={styles.featureContent}>
+            <span className={styles.featureLabel}>
+              Featured
+            </span>
+
+            <h3>{card.title}</h3>
+
+            <p>{card.description}</p>
           </div>
 
-          {trailingLinks.map((link) => (
-            <Link key={link.href} href={link.href} className={styles.navLink}>
-              {link.label}
-            </Link>
-          ))}
-        </nav>
+          <span className={styles.featureArrow}>
+  <svg
+    width="22"
+    height="22"
+    viewBox="0 0 24 24"
+    fill="none"
+  >
+    <path
+      d="M6 12H18"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+    />
+    <path
+      d="M13 7L18 12L13 17"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    />
+  </svg>
+</span>
+        </Link>
+      ))}
+    </div>
 
-        <div className={styles.actions}>
-          <Link href="/contact" className={styles.cta}>
-            Let's talk
-          </Link>
+    {/* SERVICES */}
 
-          <button
-            className={`${styles.menuToggle} ${mobileOpen ? styles.menuToggleOpen : ""}`}
-            onClick={() => setMobileOpen((v) => !v)}
-            aria-label={mobileOpen ? "Close menu" : "Open menu"}
-            aria-expanded={mobileOpen}
-          >
-            <span />
-            <span />
-          </button>
-        </div>
-      </div>
+    
+  </div>
+</div>
 
-      <div className={`${styles.mobilePanel} ${mobileOpen ? styles.mobilePanelOpen : ""}`}>
-        <nav className={styles.mobileNav} aria-label="Mobile">
-          {navLinks.map((link) => (
-            <Link key={link.href} href={link.href} onClick={() => setMobileOpen(false)}>
-              {link.label}
-            </Link>
-          ))}
+<Link
+  href="/about"
+  className={styles.navLink}
+>
+  About
+</Link>
 
-          <button
-            className={styles.mobileServicesToggle}
-            onClick={() => setMobileServicesOpen((v) => !v)}
-            aria-expanded={mobileServicesOpen}
-          >
-            Services
-            <svg
-              className={`${styles.chevron} ${mobileServicesOpen ? styles.chevronOpen : ""}`}
-              viewBox="0 0 12 12"
-              fill="none"
-            >
-              <path d="M3 4.5L6 7.5L9 4.5" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round" />
-            </svg>
-          </button>
+</nav>
 
-          {mobileServicesOpen && (
-            <div className={styles.mobileServicesList}>
-              {Object.values(services)
-                .flat()
-                .map((item) => (
-                  <Link key={item.href} href={item.href} onClick={() => setMobileOpen(false)}>
-                    {item.title}
-                  </Link>
-                ))}
-            </div>
-          )}
+<div className={styles.actions}>
+ 
 
-          {trailingLinks.map((link) => (
-            <Link key={link.href} href={link.href} onClick={() => setMobileOpen(false)}>
-              {link.label}
-            </Link>
-          ))}
+  <div className={styles.desktopCTA}>
+  <Button href="/contact">
+    Start Project
+  </Button>
+</div>
 
-          <Link href="/contact" className={styles.mobileCta} onClick={() => setMobileOpen(false)}>
-            Let's talk
-          </Link>
-        </nav>
-      </div>
-    </header>
+<button
+  className={`${styles.menuToggle} ${
+    mobileOpen ? styles.menuToggleOpen : ""
+  }`}
+  onClick={() => setMobileOpen(!mobileOpen)}
+  aria-label="Menu"
+>
+
+  <span></span>
+  <span></span>
+  <span></span>
+
+</button>
+
+</div>
+
+
+{/* ===========================
+MOBILE MENU
+=========================== */}
+
+<div
+  className={`${styles.mobilePanel} ${
+    mobileOpen ? styles.mobilePanelOpen : ""
+  }`}
+>
+
+  <nav className={styles.mobileNav}>
+
+    <Link
+      href="/"
+      onClick={() => {
+        setMobileOpen(false);
+        setMobileServicesOpen(false);
+      }}
+    >
+      Home
+    </Link>
+
+    <Link
+      href="/portfolio"
+      onClick={() => {
+        setMobileOpen(false);
+        setMobileServicesOpen(false);
+      }}
+    >
+      Work
+    </Link>
+
+    {/* SERVICES */}
+
+    <button
+      className={styles.mobileServicesToggle}
+      onClick={() =>
+        setMobileServicesOpen(!mobileServicesOpen)
+      }
+    >
+
+      <span>Services</span>
+
+      <svg
+  className={`${styles.mobileChevron} ${
+    mobileServicesOpen ? styles.mobileChevronOpen : ""
+  }`}
+  width="18"
+  height="18"
+  viewBox="0 0 24 24"
+  fill="none"
+>
+  <path
+    d="M6 9L12 15L18 9"
+    stroke="currentColor"
+    strokeWidth="2"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+  />
+</svg>
+
+    </button>
+
+    <div
+  className={`${styles.mobileServicesList} ${
+    mobileServicesOpen
+      ? styles.mobileServicesListOpen
+      : ""
+  }`}
+>
+
+  <Link
+    href="/website-design"
+    className={styles.mobileServiceItem}
+    onClick={() => {
+      setMobileOpen(false);
+      setMobileServicesOpen(false);
+    }}
+  >
+    <div>
+      <h4>Website Design</h4>
+      <p>Premium websites for modern businesses.</p>
+    </div>
+
+    <span className={styles.serviceArrow}>→</span>
+  </Link>
+
+  <Link
+    href="/development"
+    className={styles.mobileServiceItem}
+    onClick={() => {
+      setMobileOpen(false);
+      setMobileServicesOpen(false);
+    }}
+  >
+    <div>
+      <h4>Development</h4>
+      <p>High-performance websites & web apps.</p>
+    </div>
+
+    <span className={styles.serviceArrow}>→</span>
+  </Link>
+
+  <Link
+    href="/marketing"
+    className={styles.mobileServiceItem}
+    onClick={() => {
+      setMobileOpen(false);
+      setMobileServicesOpen(false);
+    }}
+  >
+    <div>
+      <h4>Marketing</h4>
+      <p>SEO, Google Ads & growth strategies.</p>
+    </div>
+
+    <span className={styles.serviceArrow}>→</span>
+  </Link>
+
+</div>
+
+    <Link
+      href="/about"
+      onClick={() => {
+        setMobileOpen(false);
+        setMobileServicesOpen(false);
+      }}
+    >
+      About
+    </Link>
+
+    <div className={styles.mobileButton}>
+
+      <Button href="/contact">
+        Start Project
+      </Button>
+
+    </div>
+
+     </nav>
+
+  </div>
+
+
+
+</div>
+
+
+</header>
+
   );
 }

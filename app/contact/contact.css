@@ -1,0 +1,1419 @@
+/* ==========================================
+   PAGE
+========================================== */
+
+.contactPage{
+background:#1A1A1A;
+min-height:100vh;
+padding:140px 0 40px;
+color:#fff;
+}
+
+
+/* ==========================================
+   HERO
+========================================== */
+
+.contactHero{
+width:min(900px,92%);
+margin:0 auto 24px;
+text-align:center;
+}
+
+.contactBadge{
+
+display:inline-flex;
+
+padding:10px 18px;
+ 
+border-radius:999px;
+
+background:#fff;
+
+border-right:1px solid #2d2d2d;
+
+font-weight:600;
+
+font-size:14px;
+
+margin-bottom:16 px;
+
+color: #FF6B00;
+
+}
+
+.contactHero h1{
+    font-size:clamp(42px,12vw,56px);
+}
+
+.contactHero p{
+
+max-width:720px;
+
+margin:28px auto 0;
+
+font-size:1.15rem;
+
+line-height:1.8;
+
+color:#666;
+
+}
+
+
+/* ==========================================
+   BOOKING CARD
+========================================== */
+
+.bookingWrapper{
+
+width:min(1140px,94%);
+
+margin:auto;
+
+}
+
+.bookingCard{
+
+background:#171717;
+
+border-radius:7px;
+
+border:1px solid #2d2d2d;
+color:#fff;
+box-shadow:
+0 25px 60px rgba(0,0,0,.08);
+
+display:grid;
+
+grid-template-columns:
+300px
+1fr
+280px;
+
+overflow:hidden;
+
+height:560px;
+max-height:calc(100vh - 170px);
+
+}
+
+
+/* LEFT */
+
+.bookingSidebar{
+
+padding:26px;
+
+border-right:1px solid #262626;
+
+}
+
+
+/* CENTER */
+
+.bookingCalendar{
+
+padding:26px;
+
+border-right:1px solid #262626;
+
+}
+
+
+/* RIGHT */
+
+.bookingSlots{
+
+padding:26px;
+
+display:flex;
+
+flex-direction:column;
+
+height:100%;
+
+overflow:hidden;
+
+}
+
+
+
+/* ==========================================
+   SIDEBAR
+========================================== */
+
+
+
+.hostProfile{
+
+display:flex;
+
+align-items:center;
+
+gap:18px;
+
+margin-bottom:40px;
+
+}
+
+.hostAvatar{
+
+width:72px;
+height:72px;
+
+border-radius:50%;
+
+background:#ff7a00;
+
+display:flex;
+align-items:center;
+justify-content:center;
+
+overflow:hidden;
+
+box-shadow:
+0 15px 35px rgba(255,122,0,.25);
+
+}
+
+.hostAvatar img{
+
+width:100%;
+height:100%;
+
+object-fit:cover;
+
+}
+
+
+.hostSub{
+
+margin-top:6px;
+
+font-size:14px;
+
+color:#9b9b9b;
+
+line-height:1.5;
+
+}
+
+.hostLabel{
+
+display:block;
+
+font-size:.85rem;
+
+color:#777;
+
+margin-bottom:4px;
+
+}
+
+.hostProfile h3{
+
+margin:0;
+
+
+
+}
+
+.meetingInfo h2{
+
+margin:0;
+
+font-size:2rem;
+
+line-height:1.1;
+
+}
+
+.meetingInfo p{
+
+margin-top:18px;
+
+line-height:1.8;
+
+color:#666;
+
+}
+
+.meetingDetails{
+
+margin-top:45px;
+
+display:flex;
+
+flex-direction:column;
+
+gap:20px;
+
+}
+
+.detailItem{
+
+display:flex;
+
+align-items:center;
+
+gap:14px;
+
+font-size:1rem;
+
+color:#444;
+
+}
+
+.detailIcon{
+
+width:54px;
+height:54px;
+
+display:flex;
+align-items:center;
+justify-content:center;
+
+border-radius:16px;
+
+background:#2b2b2b;
+
+color:#ff7a00;
+
+flex-shrink:0;
+
+transition:.3s;
+
+}
+
+.detailIcon svg{
+
+width:22px;
+height:22px;
+
+}
+
+/* ==========================================
+   CALENDAR
+========================================== */
+
+
+
+.calendarHeader{
+
+display:flex;
+align-items:center;
+justify-content:space-between;
+
+margin-bottom:38px;
+
+}
+
+.calendarHeader h3{
+
+margin:0;
+
+font-size:22px;
+
+font-weight:700;
+
+color:#fff;
+
+}
+
+.calendarNav{
+
+display:flex;
+gap:12px;
+
+}
+
+.calendarArrow{
+
+width:41px;
+
+height:41px;
+
+border:1px solid #323232;
+
+background:#1f1f1f;
+
+color:#fff;
+
+border-radius:10px;
+
+cursor:pointer;
+
+font-size:15px;
+
+transition:.3s;
+
+}
+
+.calendarArrow:hover{
+
+background:#ff7a00;
+
+border-color:#ff7a00;
+
+}
+
+.weekDays{
+
+display:grid;
+
+grid-template-columns:repeat(7,1fr);
+
+margin-bottom:26px;
+
+text-align:center;
+
+font-size:13px;
+
+font-weight:600;
+
+letter-spacing:2px;
+
+color:#8f8f8f;
+
+text-transform:uppercase;
+
+}
+
+.calendarGrid{
+
+display:grid;
+
+grid-template-columns:repeat(7,1fr);
+
+gap:3px;
+
+}
+
+.empty{
+
+height:60px;
+
+}
+
+.day{
+
+height:50px;
+
+border:none;
+
+border-radius:7px;
+
+background:#454545;
+
+color:#fff;
+
+font-size:15px;
+
+font-weight:600;
+
+cursor:pointer;
+
+transition:.25s;
+
+}
+
+.day:hover{
+
+background:#ffffff;
+
+color:#ff7a00;
+
+}
+
+
+
+/* Today's Date */
+
+.day.today{
+
+border:2px solid #ff7a00;
+
+font-weight:700;
+position:relative;
+
+border:none;
+
+outline:none;
+}
+
+
+.day.today::after{
+
+content:"";
+
+position:absolute;
+
+bottom:8px;
+
+left:50%;
+
+transform:translateX(-50%);
+
+width:6px;
+
+height:6px;
+
+border-radius:50%;
+
+background:#fff;
+
+}
+
+
+.day.active{
+
+background:#fff;
+
+color:#111;
+
+box-shadow:none;
+
+}
+
+
+
+/* Past Dates */
+
+.day.disabled{
+
+opacity:.35;
+
+cursor:not-allowed;
+
+background:#f6f6f6;
+
+color:#999;
+
+pointer-events:none;
+
+box-shadow:none;
+
+}
+
+
+/* ==========================================
+   TIME SLOTS
+========================================== */
+
+
+.bookingSlots h3{
+
+margin:0 0 30px;
+
+font-size:1.45rem;
+
+}
+
+.emptySlots{
+
+padding:50px 20px;
+
+text-align:center;
+
+color:#777;
+
+line-height:1.8;
+
+}
+
+.timeGrid{
+
+display:flex;
+flex-direction:column;
+gap:12px;
+
+max-height:560px;
+
+overflow-y:auto;
+
+padding-right:6px;
+
+}
+
+.timeGrid::-webkit-scrollbar{
+
+width:6px;
+
+}
+
+.timeGrid::-webkit-scrollbar-track{
+
+background:transparent;
+
+}
+
+.timeGrid::-webkit-scrollbar-thumb{
+
+background:#444;
+
+border-radius:999px;
+
+}
+
+.timeGrid::-webkit-scrollbar-thumb:hover{
+
+background:#ff7a00;
+
+}
+
+.timeButton{
+
+padding: 10px;
+
+border:none;
+
+border-radius:7px;
+
+background:#232323;
+color:#fff;
+cursor:pointer;
+border:1px solid #303030;
+font-weight:600;
+
+transition:.3s;
+
+}
+
+.timeButton:hover{
+
+background:#fff1e4;
+
+color:#ff7a00;
+
+}
+
+.activeTime{
+
+background:#ff7a00;
+
+color:#fff;
+
+
+
+} 
+
+
+.backButton{
+
+display:inline-flex;
+align-items:center;
+gap:10px;
+
+padding:12px 22px;
+
+margin:40px 0 20px;
+
+border:none;
+
+border-radius:10px;
+
+background:#fff;
+
+cursor:pointer;
+
+font-weight:600;
+
+box-shadow:
+0 10px 30px rgba(0,0,0,.08);
+
+transition:.3s;
+
+}
+
+.backButton:hover{
+
+transform:translateY(-2px);
+
+background:#ff7a00;
+
+color:#fff;
+
+}
+
+
+.meetingDetails{
+
+display:flex;
+flex-direction:column;
+gap:22px;
+
+margin-top:35px;
+
+}
+
+.detailItem{
+
+display:flex;
+align-items:flex-start;
+gap:16px;
+
+}
+
+.detailIcon{
+
+width:44px;
+height:44px;
+
+border-radius:12px;
+
+background:#fff3e7;
+
+display:flex;
+align-items:center;
+justify-content:center;
+
+font-size:20px;
+
+flex-shrink:0;
+
+}
+
+.detailItem strong{
+
+display:block;
+
+font-size:16px;
+
+color:#fff;
+
+margin-bottom:4px;
+
+}
+
+.detailItem small{
+
+display:block;
+
+color:#777;
+
+font-size:14px;
+
+line-height:1.5;
+
+}
+
+
+/* ==========================================
+   STEP 2 FORM
+========================================== */
+.bookingForm{
+
+padding:20px 25px;
+
+overflow:auto;
+
+}
+
+.bookingForm h2{
+
+font-size:32px;
+
+line-height:1;
+
+margin:0;
+
+color:#fff;
+
+}
+
+.formIntro{
+
+margin:18px 0 15px;
+
+color:#8e8e8e;
+
+font-size:17px;
+
+line-height:1.8;
+
+max-width:640px;
+
+}
+
+.premiumForm{
+
+display:flex;
+
+flex-direction:column;
+
+gap:13px;
+
+}
+
+.formRow{
+
+display:flex;
+
+align-items:center;
+
+gap:35px;
+
+}
+
+.formRow label{
+
+width:170px;
+
+flex-shrink:0;
+
+font-size:15px;
+
+font-weight:600;
+
+color:#fff;
+
+}
+
+.formRow input,
+.formRow select{
+
+flex:1;
+
+background:transparent;
+
+border:none;
+
+border-bottom:1px solid #3a3a3a;
+
+padding:9px 0;
+
+font-size:15px;
+
+color:#fff;
+
+outline:none;
+
+transition:.3s;
+
+}
+
+.formRow input::placeholder{
+
+color:#666;
+
+}
+
+.formRow input:focus,
+.formRow select:focus{
+
+border-color:#ff7a00;
+
+}
+
+.formRow select{
+
+appearance:none;
+
+cursor:pointer;
+
+}
+
+.textareaRow{
+
+align-items:flex-start;
+
+}
+
+.textareaRow textarea{
+
+flex:1;
+
+background:transparent;
+
+border:none;
+
+border-bottom:1px solid #3a3a3a;
+
+min-height:10px;
+
+padding-top:12px;
+
+font-size:16px;
+
+color:#fff;
+
+resize:none;
+
+outline:none;
+
+}
+
+.textareaRow textarea::placeholder{
+
+color:#666;
+
+}
+
+.textareaRow textarea:focus{
+
+border-color:#ff7a00;
+
+}
+
+.submitButton{
+
+margin-top:10px;
+
+align-self:flex-end;
+
+padding:18px 38px;
+
+border:none;
+
+border-radius:10px;
+
+background:#ff7a00;
+
+color:#fff;
+
+font-size:17px;
+
+font-weight:700;
+
+cursor:pointer;
+
+transition:.3s;
+
+}
+
+.submitButton:hover{
+
+background:#fff;
+
+color:#111;
+
+}
+
+
+/* ==========================================
+   STEP 3 REVIEW
+========================================== */
+.reviewBookingCard{
+
+display:block;
+
+}
+.reviewWrapper{
+
+width:100%;
+
+height:100%;
+
+padding:30px;
+
+display:flex;
+
+flex-direction:column;
+
+}
+
+.reviewWrapper h2{
+
+margin:0;
+
+font-size:25px;
+
+line-height:1;
+
+color:#fff;
+
+}
+
+.reviewText{
+
+margin:7px 0 20px;
+
+font-size:17px;
+
+line-height:1.7;
+
+color:#8b8b8b;
+
+max-width:650px;
+
+}
+
+.reviewCard{
+
+background:#202020;
+
+border:1px solid #323232;
+
+border-radius:10px;
+
+padding:20px;
+
+display:grid;
+
+grid-template-columns:180px 1fr;
+
+column-gap:10px;
+
+row-gap:10px;
+
+}
+
+.reviewRow{
+
+display:contents;
+
+}
+
+.reviewRow span{
+
+font-size:14px;
+
+color:#8d8d8d;
+
+}
+
+.reviewRow strong{
+
+font-size:14px;
+
+font-weight:400;
+
+color:#fff;
+
+word-break:break-word;
+
+}
+
+.reviewCard hr{
+
+grid-column:1/-1;
+
+border:none;
+
+height:1px;
+
+background:#343434;
+
+margin:8px 0;
+
+}
+
+
+
+.reviewButtons{
+
+display:flex;
+
+justify-content:space-between;
+
+align-items:center;
+
+margin-top:10px;
+
+}
+
+.reviewButtons .backButton{
+
+margin:0;
+
+}
+
+.reviewButtons .submitButton{
+
+margin:0;
+
+min-width:240px;
+
+}
+
+/* ==========================================
+   STEP 4 SUCCESS
+========================================== */
+
+.successBookingCard{
+  display:block !important;
+  height:auto !important;
+}
+
+.successWrapper{
+  width:100%;
+  max-width:760px;
+  margin:auto;
+  padding:35px;
+  text-align:center;
+}
+
+.successIcon{
+  width:50px;
+  height:50px;
+  margin:0 auto 10px;
+
+  border-radius:50%;
+
+  background:#ff7a00;
+  color:#fff;
+
+  display:flex;
+  align-items:center;
+  justify-content:center;
+
+  font-size:30px;
+  font-weight:700;
+
+  box-shadow:0 20px 45px rgba(255,122,0,.28);
+}
+
+.successWrapper h2{
+  margin:0;
+  font-size:40px;
+  line-height:1.1;
+  color:#fff;
+}
+
+.successText{
+  max-width:620px;
+  margin:12px auto 15px;
+
+  color:#8b8b8b;
+  font-size:14px;
+  line-height:1.8;
+}
+
+.successCard{
+  width:100%;
+  background:#222;
+  border:1px solid #333;
+  border-radius:10px;
+
+  padding:15px 20px;
+}
+
+.successRow{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+
+  padding:18px 0;
+
+  border-bottom:1px solid #333;
+}
+
+.successRow:last-child{
+  border-bottom:none;
+}
+
+.successRow span{
+  color:#8d8d8d;
+  font-size:16px;
+}
+
+.successRow strong{
+  color:#fff;
+  font-size:18px;
+  font-weight:600;
+}
+
+.successButtons{
+  margin-top:45px;
+
+  display:flex;
+  justify-content:center;
+  gap:18px;
+}
+
+.successButtons .backButton{
+  margin:0;
+}
+
+.successButtons .submitButton{
+  margin:0;
+  min-width:220px;
+
+  display:flex;
+  justify-content:center;
+  align-items:center;
+
+  text-decoration:none;
+}
+
+@media (max-width:768px){
+
+.successWrapper{
+  padding:35px 22px;
+}
+
+.successWrapper h2{
+  font-size:40px;
+}
+
+.successCard{
+  padding:24px;
+}
+
+.successRow{
+  flex-direction:column;
+  align-items:flex-start;
+  gap:8px;
+}
+
+.successButtons{
+  flex-direction:column;
+}
+
+.successButtons .submitButton,
+.successButtons .backButton{
+  width:100%;
+}
+
+}
+
+.homeButton{
+  min-width:220px;
+  height:60px;
+
+  display:flex;
+  align-items:center;
+  justify-content:center;
+
+  border-radius:8px;
+
+  background:#ff7a00;
+  color:#fff;
+
+  text-decoration:none;
+  font-weight:700;
+
+  transition:.3s;
+}
+
+.homeButton:hover{
+  background:#ff8d28;
+}
+
+
+
+/* ==========================================
+   MOBILE RESPONSIVE
+========================================== */
+
+@media (max-width:768px){
+
+.contactPage{
+    padding:95px 0 30px;
+}
+
+/* HERO */
+
+.contactHero{
+    width:92%;
+    margin:0 auto 25px;
+}
+
+.contactBadge{
+    font-size:13px;
+    padding:9px 16px;
+}
+
+.contactHero h1{
+    font-size:25px;
+    line-height:1.02;
+    letter-spacing:-1px;
+}
+
+.contactHero p{
+    font-size:16px;
+    margin-top:18px;
+}
+
+
+/* BOOKING CARD */
+
+.bookingWrapper{
+    width:94%;
+}
+
+.bookingCard{
+
+    display:block;
+
+    height:auto;
+    max-height:none;
+
+    overflow:visible;
+}
+
+
+/* ALL SECTIONS */
+
+.bookingSidebar,
+.bookingCalendar,
+.bookingSlots,
+.bookingForm{
+
+    width:100%;
+
+    border-right:none;
+
+    border-bottom:1px solid #2b2b2b;
+
+    padding:24px;
+}
+
+.bookingSlots{
+    border-bottom:none;
+}
+
+
+/* PROFILE */
+
+.hostProfile{
+    margin-bottom:24px;
+}
+
+.hostAvatar{
+    width:62px;
+    height:62px;
+}
+
+.meetingInfo h2{
+    font-size:40px;
+}
+
+
+/* CALENDAR */
+
+.calendarHeader h3{
+    font-size:22px;
+}
+
+.weekDays{
+    font-size:11px;
+    letter-spacing:1px;
+}
+
+.calendarGrid{
+    gap:6px;
+}
+
+.day{
+    height:42px;
+    font-size:14px;
+}
+
+
+/* TIMES */
+
+.bookingSlots h3{
+    font-size:28px;
+}
+
+.timeGrid{
+
+    max-height:350px;
+
+    overflow-y:auto;
+
+    padding-right:4px;
+}
+
+.timeButton{
+    padding:14px;
+}
+
+
+/* STEP 2 */
+
+.bookingForm h2{
+    font-size:42px;
+}
+
+.formIntro{
+    font-size:15px;
+}
+
+.formRow{
+
+    flex-direction:column;
+
+    align-items:flex-start;
+
+    gap:8px;
+}
+
+.formRow label{
+    width:100%;
+}
+
+.formRow input,
+.formRow select,
+.formRow textarea{
+    width:100%;
+}
+
+
+/* STEP 3 */
+
+.reviewWrapper{
+    padding:25px;
+}
+
+.reviewWrapper h2{
+    font-size:42px;
+}
+
+.reviewCard{
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:14px;
+}
+
+.reviewRow{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:flex-start;
+
+    gap:20px;
+}
+
+.reviewButtons{
+
+    flex-direction:column;
+
+    gap:15px;
+}
+
+.reviewButtons button{
+    width:100%;
+}
+
+
+/* STEP 4 */
+
+.successWrapper{
+    padding:30px 25px;
+}
+
+.successWrapper h2{
+    font-size:25px;
+}
+
+.successButtons{
+
+    flex-direction:column;
+
+    gap:15px;
+}
+
+.successButtons a,
+.successButtons button{
+    width:100%;
+}
+
+}

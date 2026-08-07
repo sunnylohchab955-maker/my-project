@@ -1,25 +1,139 @@
-/* ===============================
-   PREMIUM FLOATING HEADER
-==================================*/
+.desktopCTA{
+
+display:flex;
+
+}
+
+@media(max-width:992px){
+
+.desktopCTA{
+
+display:none;
+
+}
+
+}
+
+.mobileButton{
+
+margin-top:40px;
+
+display:flex;
+
+justify-content:center;
+
+}
+
+/* =========================================
+   HEADER
+========================================= */
 
 .header{
     position:fixed;
-    top:24px;
-    left:50%;
-    transform:translateX(-50%);
+    top:0;
+    left:0;
     width:100%;
     z-index:9999;
-    pointer-events:none;
-    transition:.4s ease;
+
+    background:#ffffff;
+
+    border-bottom:1px solid #ECECEC;
+
+    transition:
+    background .35s ease,
+    box-shadow .35s ease;
 }
+
+.scrolled{
+
+    box-shadow:
+    0 10px 40px rgba(0,0,0,.06);
+
+}
+
+
+/* =========================================
+   CONTAINER
+========================================= */
 
 .container{
 
-    width:min(1400px,calc(100% - 48px));
+    max-width:1280px;
 
-    height:82px;
+    width:100%;
 
-    margin:auto;
+    height:84px;
+
+    margin:0 auto;
+
+    padding:0 24px;
+
+    display:flex;
+
+    align-items:center;
+
+}
+
+
+/* =========================================
+   LOGO
+========================================= */
+
+.logo{
+
+    display:flex;
+
+    align-items:center;
+
+    flex-shrink:0;
+
+    text-decoration:none;
+
+}
+
+.logoImage{
+
+    width:auto;
+
+    height:48px;
+
+    display:block;
+
+    transition:.35s ease;
+
+}
+
+.logo:hover .logoImage{
+
+    transform:scale(1.03);
+
+}
+
+
+/* =========================================
+   NAVIGATION
+========================================= */
+
+.nav{
+    position:absolute;
+
+    left:50%;
+
+    transform:translateX(-50%);
+
+    display:flex;
+
+    align-items:center;
+
+    gap:8px;
+}
+
+.navLink,
+.navButton{
+
+    position:relative;
+
+    height:48px;
 
     padding:0 18px;
 
@@ -27,625 +141,945 @@
 
     align-items:center;
 
-    justify-content:space-between;
+    gap:8px;
 
-    border-radius:999px;
+    border:none;
 
-    background:rgba(12,12,12,.58);
+    background:none;
 
-    backdrop-filter:blur(30px) saturate(180%);
-    -webkit-backdrop-filter:blur(30px) saturate(180%);
+    color:#181818;
 
-    border:1px solid rgba(255,255,255,.08);
+    font-size:16px;
 
-    box-shadow:
-        0 20px 60px rgba(0,0,0,.45),
-        inset 0 1px 0 rgba(255,255,255,.05);
+    font-weight:500;
 
-    transition:.35s;
+    text-decoration:none;
 
-    pointer-events:auto;
+    cursor:pointer;
 
-}
+    border-radius:12px;
 
-.header.scrolled .container{
-
-    background:rgba(8,8,8,.82);
-
-    border:1px solid rgba(255,255,255,.08);
-
-    box-shadow:
-        0 30px 80px rgba(0,0,0,.65),
-        inset 0 1px 0 rgba(255,255,255,.05);
+    transition:.3s ease;
 
 }
 
-/* ===============================
-LOGO
-==================================*/
+.navButton{
 
-.logo{
-
-display:flex;
-align-items:center;
-gap:14px;
-
-text-decoration:none;
-
-color:#111;
-
-font-weight:700;
+    font-family:inherit;
 
 }
 
-.logoMark{
+.navLink:hover,
+.navButton:hover{
 
-width:34px;
-height:34px;
-
-color:#111;
+    color:#FF7A00;
 
 }
 
-.logoText{
+.navLink::after,
+.navButton::after{
 
-font-size:28px;
+    content:"";
 
-font-weight:800;
+    position:absolute;
 
-letter-spacing:-1px;
+    left:18px;
 
-color:#111;
+    right:18px;
 
-}
+    bottom:10px;
 
-/* ===============================
-NAVIGATION
-==================================*/
+    height:2px;
 
-.nav{
+    background:#FF7A00;
 
-display:flex;
+    transform:scaleX(0);
 
-align-items:center;
+    transform-origin:left;
 
-justify-content:center;
-
-flex:1;
-
-gap:6px;
-
-margin:0 40px;
+    transition:.3s;
 
 }
 
-.navLink{
+.navLink:hover::after,
+.navButton:hover::after{
 
-position:relative;
-
-display:flex;
-
-align-items:center;
-
-gap:6px;
-
-padding:13px 18px;
-
-border-radius:999px;
-
-font-size:15px;
-
-font-weight:500;
-
-color:rgba(255,255,255,.72);
-
-text-decoration:none;
-
-transition:.35s;
+    transform:scaleX(1);
 
 }
 
-.navLink:hover{
 
-background:rgba(255,255,255,.05);
-
-color:#fff;
-
-}
-
-.navLink::after{
-
-content:"";
-
-position:absolute;
-
-bottom:8px;
-
-left:50%;
-
-width:0;
-
-height:2px;
-
-background:#D4AF37;
-
-transition:.35s;
-
-transform:translateX(-50%);
-
-}
-
-.navLink:hover::after{
-
-width:45%;
-
-}
+/* =========================================
+   CHEVRON
+========================================= */
 
 .chevron{
 
-width:12px;
+    width:14px;
 
-height:12px;
+    height:14px;
 
-transition:.35s;
+    color:#666;
+
+    transition:.3s ease;
 
 }
 
 .megaParent:hover .chevron{
 
-transform:rotate(180deg);
+    transform:rotate(180deg);
 
 }
 
-/* ===============================
-MEGA MENU
-==================================*/
+
+/* =========================================
+   RIGHT SIDE
+========================================= */
+
+.actions{
+
+    margin-left:auto;
+
+    display:flex;
+
+    align-items:center;
+
+    gap:14px;
+
+}
+
+
+/* =========================================
+   THEME BUTTON
+========================================= */
+
+.themeButton{
+
+    width:44px;
+
+    height:44px;
+
+    border-radius:50%;
+
+    border:1px solid #ECECEC;
+
+    background:#fff;
+
+    color:#181818;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    cursor:pointer;
+
+    transition:.3s ease;
+
+}
+
+.themeButton:hover{
+
+    background:#F6F6F6;
+
+}
+
+
+/* =========================================
+   CONTACT BUTTON
+========================================= */
+
+.contactButton{
+
+    height:54px;
+
+    padding:0 28px;
+
+    border-radius:999px;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    text-decoration:none;
+
+    background:#181818;
+
+    color:#fff;
+
+    font-size:15px;
+
+    font-weight:600;
+
+    transition:.35s ease;
+
+}
+
+.contactButton:hover{
+
+    background:#FF7A00;
+
+    transform:translateY(-2px);
+
+}
+
+
+
+/* =========================================
+   MEGA PARENT
+========================================= */
 
 .megaParent{
 
-position:relative;
+    position:relative;
 
 }
 
+
+/* =========================================
+   MEGA MENU
+========================================= */
+
 .megaMenu{
 
-position:absolute;
+    position:absolute;
 
-left:50%;
+    top:100%;
 
-top:76px;
+    left:40%;
 
-transform:translateX(-50%) translateY(12px);
+    transform:translateX(-50%) translateY(20px);
 
-width:720px;
+    width:min(1180px,95vw);
 
-padding:34px;
+    margin-top:18px;
 
-border-radius:28px;
+    background:#ffffff;
 
-background:rgba(255,255,255,.95);
+    border:1px solid #ECECEC;
 
-backdrop-filter:blur(30px);
+    border-radius:24px;
 
-border:1px solid rgba(0,0,0,.05);
+    padding:32px;
 
-box-shadow:0 40px 90px rgba(0,0,0,.12);
+    box-shadow:
+    0 25px 70px rgba(0,0,0,.08);
 
-opacity:0;
+    opacity:0;
 
-visibility:hidden;
+    visibility:hidden;
 
-pointer-events:none;
+    pointer-events:none;
 
-transition:.35s;
+    transition:.35s ease;
 
 }
 
 .megaParent:hover .megaMenu{
 
-opacity:1;
+    opacity:1;
 
-visibility:visible;
+    visibility:visible;
 
-pointer-events:auto;
+    pointer-events:auto;
 
-transform:translateX(-50%) translateY(0);
-
-}
-
-.megaGrid{
-
-display:grid;
-
-grid-template-columns:repeat(3,1fr);
-
-gap:30px;
+    transform:translateX(-50%) translateY(0);
 
 }
 
-.megaCol h4{
+.megaParent::after{
 
-font-size:12px;
+    content:"";
 
-font-weight:700;
+    position:absolute;
 
-text-transform:uppercase;
+    top:100%;
 
-letter-spacing:2px;
+    left:0;
 
-margin-bottom:18px;
+    width:100%;
 
-color:#999;
-
-}
-
-.megaItem{
-
-display:flex;
-
-gap:14px;
-
-padding:12px;
-
-border-radius:18px;
-
-text-decoration:none;
-
-transition:.3s;
+    height:22px;
 
 }
 
-.megaItem:hover{
 
-background:#f8f8f8;
+/* =========================================
+   FEATURE GRID
+========================================= */
 
-}
+.featureGrid{
 
-.megaIcon{
+    display:grid;
 
-width:42px;
+    grid-template-columns:repeat(3,1fr);
 
-height:42px;
+    gap:20px;
 
-display:flex;
-
-align-items:center;
-
-justify-content:center;
-
-background:#fff;
-
-border-radius:12px;
-
-color:#111;
-
-box-shadow:0 6px 15px rgba(0,0,0,.05);
-
-flex-shrink:0;
+    margin-bottom:34px;
 
 }
 
-.megaIcon svg{
 
-width:20px;
+/* =========================================
+   FEATURE CARD
+========================================= */
 
-height:20px;
+.featureCard{
 
-}
+    display:flex;
 
-.megaItem h5{
+    justify-content:space-between;
 
-margin:0 0 4px;
+    align-items:flex-start;
 
-font-size:15px;
+    text-decoration:none;
 
-font-weight:700;
+    background:#FAFAFA;
 
-color:#111;
+    border:1px solid #ECECEC;
 
-}
+    border-radius:18px;
 
-.megaItem p{
+    padding:26px;
 
-margin:0;
+    min-height:180px;
 
-font-size:13px;
-
-color:#777;
-
-line-height:1.5;
+    transition:.35s ease;
 
 }
 
-/* ===============================
-RIGHT SIDE
-==================================*/
+.featureCard:hover{
 
-.actions{
+    transform:translateY(-6px);
 
-display:flex;
+    border-color:#FF7A00;
 
-align-items:center;
+    box-shadow:
 
-gap:14px;
+    0 18px 40px rgba(0,0,0,.06);
 
 }
 
-/* Theme Circle */
 
-.theme{
+.featureContent{
 
-width:52px;
+    display:flex;
 
-height:52px;
-
-display:flex;
-
-align-items:center;
-
-justify-content:center;
-
-border-radius:50%;
-
-background:white;
-
-border:1px solid rgba(0,0,0,.08);
-
-cursor:pointer;
-
-transition:.35s;
+    flex-direction:column;
 
 }
 
-.theme:hover{
+.featureLabel{
 
-transform:rotate(90deg);
+    display:inline-flex;
 
-}
+    width:max-content;
 
-/* CTA */
+    padding:6px 14px;
 
-.cta{
+    border-radius:999px;
 
-height:56px;
+    background:#FFF2E8;
 
-padding:0 34px;
+    color:#FF7A00;
 
-border-radius:999px;
+    font-size:.72rem;
 
-background:#111;
+    font-weight:600;
 
-color:white;
-
-display:flex;
-
-align-items:center;
-
-justify-content:center;
-
-font-size:15px;
-
-font-weight:600;
-
-text-decoration:none;
-
-transition:.35s;
+    margin-bottom:18px;
 
 }
 
-.cta:hover{
+.featureContent h3{
 
-background:#D8A843;
+    font-size:22px;
 
-color:#111;
+    color:#181818;
 
-transform:translateY(-2px);
+    margin-bottom:12px;
+
+    font-weight:700;
 
 }
 
-/* ===============================
-MOBILE BUTTON
-==================================*/
+.featureContent p{
+
+    color:#6B7280;
+
+    line-height:1.7;
+
+    font-size:15px;
+
+}
+
+.featureArrow{
+
+    width:56px;
+
+    height:56px;
+
+    min-width:56px;
+
+    min-height:56px;
+
+    flex-shrink:0;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    border-radius:50%;
+
+    border:1px solid #E7E7E7;
+
+    background:#fff;
+
+    color:#181818;
+
+    transition:.35s ease;
+
+}
+
+.featureArrow svg{
+
+    width:20px;
+
+    height:20px;
+
+}
+
+.featureCard:hover .featureArrow{
+
+    transform:translateX(4px);
+
+    background:#181818;
+    color:#ffffff;
+
+
+}
+
+
+/* =========================================
+   SERVICES GRID
+========================================= */
+
+.serviceGrid{
+
+    display:grid;
+
+    grid-template-columns:repeat(3,1fr);
+
+    gap:50px;
+
+    padding-top:30px;
+
+    border-top:1px solid #ECECEC;
+
+}
+
+
+/* =========================================
+   SERVICE COLUMN
+========================================= */
+
+.serviceColumn{
+
+    display:flex;
+
+    flex-direction:column;
+
+}
+
+.serviceColumn h5{
+
+    font-size:13px;
+
+    letter-spacing:.18em;
+
+    text-transform:uppercase;
+
+    color:#FF7A00;
+
+    margin-bottom:18px;
+
+}
+
+
+/* =========================================
+   SERVICE LINKS
+========================================= */
+
+.serviceLink{
+
+    display:flex;
+
+    align-items:center;
+
+    text-decoration:none;
+
+    color:#444444;
+
+    font-size:16px;
+
+    font-weight:500;
+
+    padding:12px 0;
+
+    transition:.3s ease;
+
+}
+
+.serviceLink:hover{
+
+    color:#181818;
+
+    transform:translateX(8px);
+
+}
+
+
+/* =========================================
+   ANIMATION
+========================================= */
+
+.featureCard,
+.serviceColumn{
+
+    opacity:0;
+
+    transform:translateY(20px);
+
+    transition:
+
+    opacity .45s ease,
+
+    transform .45s ease;
+
+}
+
+.megaParent:hover .featureCard,
+.megaParent:hover .serviceColumn{
+
+    opacity:1;
+
+    transform:translateY(0);
+
+}
+
+.featureCard:nth-child(1){
+
+    transition-delay:.05s;
+
+}
+
+.featureCard:nth-child(2){
+
+    transition-delay:.12s;
+
+}
+
+.featureCard:nth-child(3){
+
+    transition-delay:.18s;
+
+}
+
+.serviceColumn:nth-child(1){
+
+    transition-delay:.22s;
+
+}
+
+.serviceColumn:nth-child(2){
+
+    transition-delay:.28s;
+
+}
+
+.serviceColumn:nth-child(3){
+
+    transition-delay:.34s;
+
+}
+
+
+/* ===========================================
+   MOBILE PANEL
+=========================================== */
+
+.mobilePanel{
+    position:fixed;
+    top:0;
+    right:-100%;
+    width:100%;
+    max-width:420px;
+    height:100vh;
+    background:#fff;
+    z-index:9999;
+    overflow-y:auto;
+    transition:right .45s cubic-bezier(.4,0,.2,1);
+    box-shadow:-30px 0 80px rgba(0,0,0,.08);
+    padding:100px 28px 40px;
+}
+
+.mobilePanelOpen{
+    right:0;
+}
+
+
+/* ===========================================
+   MOBILE NAV
+=========================================== */
+
+.mobileNav{
+    display:flex;
+    flex-direction:column;
+    width:100%;
+}
+
+.mobileNav>a{
+    display:flex;
+    align-items:center;
+    width:100%;
+    padding:22px 0;
+    border-bottom:1px solid #ececec;
+    text-decoration:none;
+    color:#181818;
+    font-size:19px;
+    font-weight:600;
+    transition:.3s;
+}
+
+.mobileNav>a:hover{
+    color:#FF7A00;
+}
+
+
+/* ===========================================
+   SERVICES BUTTON
+=========================================== */
+
+.mobileServicesToggle{
+
+    width:100%;
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    padding:22px 0;
+
+    background:none;
+
+    border:none;
+
+    border-bottom:1px solid #ececec;
+
+    cursor:pointer;
+
+    color:#181818;
+
+    font-size:19px;
+
+    font-weight:600;
+
+}
+
+
+/* ===========================================
+   PLUS ICON
+=========================================== */
+
+.mobilePlus{
+
+    width:22px;
+
+    height:22px;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    font-size:28px;
+
+    font-weight:300;
+
+    transition:.35s ease;
+
+}
+
+.mobilePlusOpen{
+
+    transform:rotate(45deg);
+
+}
+
+
+/* ===========================================
+   DROPDOWN
+=========================================== */
+
+.mobileServicesList{
+
+    max-height:0;
+
+    overflow:hidden;
+
+    transition:max-height .4s ease;
+
+    padding-left:18px;
+
+}
+
+.mobileServicesListOpen{
+
+    max-height:260px;
+
+}
+
+.mobileServicesList{
+    max-height:0;
+    overflow:hidden;
+    transition:max-height .45s ease;
+}
+
+.mobileServicesListOpen{
+    max-height:420px;
+}
+
+.mobileServiceItem{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:20px;
+
+    padding:22px 0;
+
+    text-decoration:none;
+
+    border-bottom:1px solid rgba(0,0,0,.06);
+
+    transition:.3s ease;
+}
+
+.mobileServiceItem:last-child{
+    border-bottom:none;
+}
+
+.mobileServiceItem h4{
+    font-size:17px;
+    font-weight:600;
+    color:#181818;
+    margin:0 0 6px;
+}
+
+.mobileServiceItem p{
+    margin:0;
+    font-size:14px;
+    line-height:1.6;
+    color:#6B7280;
+}
+
+.serviceArrow{
+    font-size:22px;
+    color:#A3A3A3;
+    transition:.3s ease;
+}
+
+.mobileServiceItem:hover .serviceArrow{
+    color:#FF7A00;
+    transform:translateX(6px);
+}
+
+.mobileServiceItem:hover h4{
+    color:#FF7A00;
+}
+
+
+.mobileChevron{
+    color:#666;
+    transition:.35s ease;
+}
+
+.mobileChevronOpen{
+    transform:rotate(180deg);
+}
+
+
+/* ===========================================
+   BUTTON
+=========================================== */
+
+.mobileButton{
+
+    margin-top:38px;
+
+    display:flex;
+
+    justify-content:center;
+
+}
+
+.mobileButton a{
+
+    width:100%;
+
+    display:flex;
+
+    justify-content:center;
+
+}
+
+
+/* ===========================================
+   HAMBURGER
+=========================================== */
 
 .menuToggle{
 
-display:none;
+    display:none;
 
-width:46px;
+    width:52px;
 
-height:46px;
+    height:52px;
 
-border:none;
+    background:#fff;
 
-background:none;
+    border:none;
 
-flex-direction:column;
+    position:relative;
 
-justify-content:center;
+    justify-content:center;
 
-gap:5px;
+    align-items:center;
 
-cursor:pointer;
+      z-index: 10002;
+    cursor:pointer;
 
 }
 
 .menuToggle span{
 
-width:24px;
+    position:absolute;
 
-height:2px;
+    width:24px;
 
-background:#111;
+    height:2px;
 
-border-radius:5px;
+    background:#111;
 
-transition:.35s;
+    border-radius:20px;
 
-}
-
-.menuToggleOpen span:first-child{
-
-transform:translateY(4px) rotate(45deg);
+    transition:.35s cubic-bezier(.4,0,.2,1);
 
 }
 
-.menuToggleOpen span:last-child{
+.menuToggle span:nth-child(1){
 
-transform:translateY(-4px) rotate(-45deg);
-
-}
-
-/* ===============================
-MOBILE PANEL
-==================================*/
-
-.mobilePanel{
-
-display:none;
+    transform:translateY(-7px);
 
 }
 
-/* ===============================
-RESPONSIVE
-==================================*/
+.menuToggle span:nth-child(2){
 
-@media(max-width:991px){
-
-.container{
-
-height:72px;
-
-width:calc(100% - 20px);
-
-padding:0 18px;
+    transform:translateY(0);
 
 }
+
+.menuToggle span:nth-child(3){
+
+    transform:translateY(7px);
+
+}
+
+.menuToggleOpen span:nth-child(1){
+
+    transform:rotate(45deg);
+
+}
+
+.menuToggleOpen span:nth-child(2){
+
+    opacity:0;
+
+}
+
+.menuToggleOpen span:nth-child(3){
+
+    transform:rotate(-45deg);
+
+}
+
+
+/* ===========================================
+   RESPONSIVE
+=========================================== */
+
+@media (max-width:992px){
 
 .nav{
-
 display:none;
-
 }
 
-.cta{
-
+.desktopCTA{
 display:none;
-
 }
 
 .menuToggle{
-
 display:flex;
+}
+
+.container{
+height:74px;
+padding:0 20px;
+}
+
+.logoImage{
+height:42px;
+}
 
 }
+
+
+@media (max-width:768px){
 
 .mobilePanel{
+max-width:100%;
+padding:88px 24px 30px;
+}
 
-display:block;
+.logoImage{
+height:38px;
+}
 
-position:fixed;
-
-top:110px;
-
-left:10px;
-
-right:10px;
-
-background:white;
-
-border-radius:24px;
-
-padding:20px;
-
-box-shadow:0 20px 60px rgba(0,0,0,.12);
-
-max-height:0;
-
-overflow:hidden;
-
-opacity:0;
-
-transition:.35s;
+.container{
+padding:0 18px;
+}
 
 }
 
-.mobilePanelOpen{
 
-max-height:700px;
+@media (max-width:480px){
 
-opacity:1;
-
+.logoImage{
+height:34px;
 }
 
-.mobileNav{
-
-display:flex;
-
-flex-direction:column;
-
-gap:18px;
-
-}
-
-.mobileNav a{
-
-text-decoration:none;
-
-color:#111;
-
-font-size:17px;
-
-font-weight:500;
-
-}
-
+.mobileNav>a,
 .mobileServicesToggle{
 
-background:none;
-
-border:none;
-
 font-size:17px;
-
-display:flex;
-
-justify-content:space-between;
-
-align-items:center;
-
-cursor:pointer;
-
-padding:0;
-
-}
-
-.mobileServicesList{
-
-display:flex;
-
-flex-direction:column;
-
-padding-left:15px;
-
-gap:12px;
-
-margin-top:12px;
-
-}
-
-.mobileCta{
-
-margin-top:20px;
-
-background:#111;
-
-color:white !important;
-
-border-radius:999px;
-
-padding:15px;
-
-text-align:center;
 
 }
 

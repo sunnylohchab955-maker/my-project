@@ -3,256 +3,249 @@
 import Header from "./components/Header";
 import { motion } from "framer-motion";
 import styles from "./page.module.css";
+import { useEffect, useRef } from "react";
 
 
-const brands = [
-  "Google",
-  "Adobe",
-  "Microsoft",
-  "Shopify",
-  "Stripe",
-  "Sony",
-];
 
 export default function Home() {
+
+  const heroSliderRef = useRef<HTMLDivElement>(null);
+  const x = useRef(0);
+const direction = useRef(1);
+const lastScroll = useRef(0);
+
+  const scroll = (direction: "left" | "right") => {
+    if (!heroSliderRef.current) return;
+
+    heroSliderRef.current.scrollBy({
+      left: direction === "left" ? -420 : 420,
+      behavior: "smooth",
+    });
+  };
+
+useEffect(() => {
+
+  let frame: number;
+
+  const animate = () => {
+
+    if (!heroSliderRef.current) return;
+
+    const speed = 2.2;
+
+    x.current += direction.current * speed;
+
+   const trackWidth =
+  heroSliderRef.current.scrollWidth / 2;
+
+if (x.current <= -trackWidth) {
+  x.current = 0;
+}
+
+if (x.current >= 0) {
+  x.current = -trackWidth;
+}
+
+    heroSliderRef.current.style.transform =
+      `translateX(${x.current}px)`;
+
+    frame = requestAnimationFrame(animate);
+
+  };
+
+  const handleScroll = () => {
+
+    const current = window.scrollY;
+
+    direction.current =
+      current > lastScroll.current ? -1 : 1;
+
+    lastScroll.current = current;
+
+  };
+
+  window.addEventListener("scroll", handleScroll);
+
+  animate();
+
+  return () => {
+
+    cancelAnimationFrame(frame);
+
+    window.removeEventListener(
+      "scroll",
+      handleScroll
+    );
+
+  };
+
+}, []);
+
   return (
+
+
     <>
       <Header />
 
-      <main className="hero">
+    <main className="hero">
 
-        {/* Background */}
+  {/* Background */}
+  <div className="heroGrid"></div>
+  <div className="heroGlow heroGlowLeft"></div>
+  <div className="heroGlow heroGlowRight"></div>
 
-        <div className="heroGrid"></div>
-        <div className="heroGlow heroGlowOne"></div>
-        <div className="heroGlow heroGlowTwo"></div>
+  <section className="heroContainer">
 
-        <section className="heroContainer">
+    {/* Badge */}
+    <div className="heroBadge">
+      <span className="badgeDot"></span>
+      Premium Digital Agency • Since 2026
+    </div>
 
-          {/* LEFT */}
+    {/* Heading */}
+    <h1 className="heroTitle">
+  Websites That <span>Elevate   Brands.</span>
 
-          <div className="heroContent">
+ Drive Real Growth.
+</h1>
+    {/* Description */}
+    <p className="heroDescription">
+      LeviconX designs and develops premium websites,
+      high-performance web applications, AI solutions,
+      and digital experiences that help ambitious
+      businesses stand out and scale faster.
+    </p>
 
-            <div className="heroBadge">
+    {/* Buttons */}
+    <div className="heroButtons">
 
-              <span className="badgeDot"></span>
-
-              Available Worldwide
-
-            </div>
-
-            <h1>
-
-              Crafting
-
-              <span> Digital Products </span>
-
-              For The Future.
-
-            </h1>
-
-            <p>
-
-              LeviconX builds premium websites, software,
-              AI automation and digital experiences that
-              transform ambitious businesses into industry leaders.
-
-            </p>
-
-            <div className="heroButtons">
-
-              <a href="/contact" className="btnPrimary">
-
-                Start Project
-
-              </a>
-
-              <a href="/portfolio" className="btnSecondary">
-
-                View Work →
-
-              </a>
-
-            </div>
-
-            <div className="heroTrust">
-
-              <div className="trustImages">
-
-                <span></span>
-                <span></span>
-                <span></span>
-
-              </div>
-
-              <div>
-
-                <strong>120+</strong>
-
-                <p>Businesses trust LeviconX</p>
-
-              </div>
-
-            </div>
-
-          </div>
-
-          {/* RIGHT */}
-
-          <div className="heroVisual">
-
-            <div className="visualGlow"></div>
-
-            <div className="visualCircle">
-
-              <div className="ring ring1"></div>
-              <div className="ring ring2"></div>
-              <div className="ring ring3"></div>
-
-              <div className="centerOrb"></div>
-
-              <span className="particle p1"></span>
-              <span className="particle p2"></span>
-              <span className="particle p3"></span>
-              <span className="particle p4"></span>
-              <span className="particle p5"></span>
-
-            </div>
-
-          </div>
-
-        </section>
-
-        {/* BRAND STRIP */}
-
-        <section className="brandSection">
-
-          <p>Trusted by leading companies</p>
-
-          <div className="brandRow">
-
-            {brands.map((brand) => (
-
-              <span key={brand}>{brand}</span>
-
-            ))}
-
-          </div>
-
-        </section>
-
-         </main>
-
-        {/* Services we offer   */}
-
- {/* ================= TYPES ================= */}
-<section className={styles.types}>
-  <div className={styles.typesWrap}>
-
-    <motion.h2
-      initial={{ opacity: 0, y: 40 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.6 }}
-    >
-      Services We Offer
-    </motion.h2>
-
-    <div className={styles.typeList}>
-      {[
-        {
-          title: "eCommerce Stores",
-          desc: "Conversion-focused stores designed to maximize revenue and user experience.",
-          img: "/web/ecommerce.jpg",
-          link: "/services/ecommerce",
-        },
-        {
-          title: "Business Websites",
-          desc: "Professional websites that build credibility and convert visitors into clients.",
-          img: "/web/business.jpg",
-          link: "/services/business",
-        },
-        {
-          title: "Landing Pages",
-          desc: "High-performance landing pages built for marketing campaigns and ads.",
-          img: "/web/landing.jpg",
-          link: "/services/landing",
-        },
-        {
-          title: "Website Redesign",
-          desc: "Modern upgrades that improve performance, UX & brand feel.",
-          img: "/web/redesign.jpg",
-          link: "/services/redesign",
-        },
-      ].map((item, i) => (
-        <motion.a
-          key={i}
-          href={item.link}
-          className={styles.typeRow}
-
-          /* 🔥 ENTRY ANIMATION */
-          initial={{ opacity: 0, y: 60 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-
-          transition={{
-            duration: 0.6,
-            ease: "easeOut",
-            delay: i * 0.12, /* stagger effect */
-          }}
+      <a href="/contact" className="btnPrimary">
+        Start Your Project
+        <svg
+          width="18"
+          height="18"
+          viewBox="0 0 24 24"
+          fill="none"
         >
+          <path
+            d="M7 17L17 7M17 7H9M17 7V15"
+            stroke="currentColor"
+            strokeWidth="2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+        </svg>
+      </a>
 
-          <div className={styles.rowContent}>
-            <h3>{item.title}</h3>
-            <p>{item.desc}</p>
-          </div>
+      <a href="/portfolio" className="btnSecondary">
+        View Portfolio
+      </a>
 
-          <div className={styles.rowImage}>
-            <img src={item.img} alt={item.title} />
-          </div>
+    </div>
 
-          <div className={styles.arrowCircle}>
-            <span>→</span>
-          </div>
+    {/* Portfolio Slider */}
+<div className="heroSlider">
 
-        </motion.a>
-      ))}
+  <div
+  ref={heroSliderRef}
+  className="sliderTrack"
+>
+
+    <div className="slideCard">
+      <img
+        src="/images/part1.avif"
+        alt="Project 1"
+        className="slideImage"
+      />
+    </div>
+
+    <div className="slideCard">
+      <img
+        src="/images/part2.avif"
+        alt="Project 2"
+        className="slideImage"
+      />
+    </div>
+
+    <div className="slideCard">
+      <img
+        src="/images/part3.avif"
+        alt="Project 3"
+        className="slideImage"
+      />
+    </div>
+
+    {/* Duplicate cards for seamless movement */}
+
+    <div className="slideCard">
+      <img
+        src="/images/part1.avif"
+        alt="Project 4"
+        className="slideImage"
+      />
+    </div>
+
+    <div className="slideCard">
+      <img
+        src="/images/part2.avif"
+        alt="Project 5"
+        className="slideImage"
+      />
+    </div>
+
+    <div className="slideCard">
+      <img
+        src="/images/part3.avif"
+        alt="Project 6"
+        className="slideImage"
+      />
     </div>
 
   </div>
-</section>
 
+</div>
 
+   
 
+    {/* Bottom Stats */}
 
-{/* ================= MARQUEE ================= */}
-<section className="marquee">
+    <div className="heroStats">
 
-  <div className="marqueeTrack">
-    {[...Array(2)].map((_, loop) => (
-      <div key={loop} className="marqueeContent">
-        {[
-          "Premium UI/UX",
-          "Performance Focused",
-          "Fast Loading Websites",
-          "SEO Optimized",
-          "High Conversion Design",
-          "Mobile First Approach",
-        ].map((item, i) => (
-          <div key={i} className="marqueeItem">
-            <span className="text">{item}</span>
-            <div className="ring"></div>
-          </div>
-        ))}
+      <div className="statItem">
+
+        <h3>120+</h3>
+
+        <span>Projects Delivered</span>
+
       </div>
-    ))}
-  </div>
 
-</section>
+      <div className="statDivider"></div>
 
-{/* ================= ABOUT ================= */}
+      <div className="statItem">
 
+        <h3>40+</h3>
 
-     
+        <span>Happy Clients</span>
+
+      </div>
+
+      <div className="statDivider"></div>
+
+      <div className="statItem">
+
+        <h3>5★</h3>
+
+        <span>Client Satisfaction</span>
+
+      </div>
+
+    </div>
+
+  </section>
+
+</main>
+        {/* Services we offer   */}
+
 
       
     </>
