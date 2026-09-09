@@ -109,6 +109,19 @@ await resend.emails.send({
     <p><strong>Message:</strong></p>
 
     <p>${message || "No message provided."}</p>
+
+
+    <hr>
+
+<p><strong>Google Meet:</strong></p>
+
+<p>
+${
+  meeting?.hangoutLink
+    ? `<a href="${meeting.hangoutLink}">${meeting.hangoutLink}</a>`
+    : "Meeting link could not be generated."
+}
+</p>
   `,
 });
 

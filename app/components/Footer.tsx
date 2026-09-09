@@ -6,65 +6,169 @@ import Link from "next/link";
 export default function Footer() {
   return (
     <footer className={styles.footer}>
-      <div className={styles.container}>
+      <div className={styles.footerContainer}>
 
-        {/* LEFT - BRAND */}
-        <div className={styles.brand}>
-          <h2>
-            Levion <span>Studio</span>
-          </h2>
+        {/* =====================================
+            TOP
+        ===================================== */}
+
+        <div className={styles.footerTop}>
+
+          {/* BRAND */}
+
+          <div className={styles.footerBrand}>
+
+            <Link
+  href="/"
+  className={styles.footerLogo}
+>
+  <img
+    src="/logo-white.png"
+    alt="LeviconX"
+  />
+</Link>
+
+            <p>
+              Digital experiences that perform.
+              <br />
+              Built for ambitious brands.
+            </p>
+
+            <a
+              href="mailto:leviconx@gmail.com"
+              className={styles.footerEmail}
+            >
+              leviconx@gmail.com
+            </a>
+
+          </div>
+
+<div className={styles.footerColumn}>
+
+  <span className={styles.footerHeading}>
+    COMPANY
+  </span>
+
+  <Link href="/">
+    Home
+  </Link>
+
+  <Link href="/portfolio">
+    Portfolio
+  </Link>
+
+  <Link href="/about">
+    About Us
+  </Link>
+
+  <Link href="/services">
+    Services
+  </Link>
+
+  <Link href="/contact">
+    Contact Us
+  </Link>
+
+</div>
+
+
+{/* SERVICES */}
+
+<div className={styles.footerColumn}>
+
+  <span className={styles.footerHeading}>
+    SERVICES
+  </span>
+
+  <Link href="/services/website-designing">
+    Website Designing
+  </Link>
+
+  <Link href="/services/ui-ux-design">
+    UI/UX Design
+  </Link>
+
+  <Link href="/services/custom-software-development">
+    Custom Software Development
+  </Link>
+
+  <Link href="/services/branding-identity">
+    Branding &amp; Identity
+  </Link>
+
+  <Link href="/services/seo">
+    SEO
+  </Link>
+
+  <Link href="/services/google-ads">
+    Google Ads
+  </Link>
+
+  <Link href="/services/meta-ads">
+    Meta Ads
+  </Link>
+
+  <Link href="/services/product-photography">
+    Product Photography
+  </Link>
+
+</div>
+
+          {/* CTA */}
+
+         {/* CTA */}
+
+<div className={styles.footerCTA}>
+
+  <span className={styles.footerHeading}>
+    LET&apos;S TALK
+  </span>
+
+  <h3>
+    Have a project
+    <br />
+    in mind?
+  </h3>
+
+  <Link
+    href="/contact"
+    className={styles.footerButton}
+  >
+    Start a Project
+    <span>↗</span>
+  </Link>
+
+</div>
+
+        </div>
+
+
+        {/* =====================================
+            BOTTOM
+        ===================================== */}
+
+        <div className={styles.footerBottom}>
 
           <p>
-            We craft high-performance digital experiences —
-            designed to scale your business and elevate your brand.
+            © 2026 LeviconX. All rights reserved.
           </p>
 
-          <div className={styles.socials}>
-            <a href="#">Instagram</a>
-            <a href="#">LinkedIn</a>
-            <a href="#">Twitter</a>
+          <div className={styles.footerLegal}>
+
+            <Link href="/privacy">
+              Privacy
+            </Link>
+
+            <span>•</span>
+
+            <Link href="/terms">
+              Terms
+            </Link>
+
           </div>
+
         </div>
 
-        {/* NAV */}
-        <div className={styles.col}>
-          <h4>Company</h4>
-          <Link href="/">Home</Link>
-          <Link href="/about">About</Link>
-          <Link href="/portfolio">Work</Link>
-          <Link href="/blog">Blog</Link>
-          <Link href="/contact">Contact</Link>
-        </div>
-
-        {/* SERVICES */}
-        <div className={styles.col}>
-          <h4>Services</h4>
-          <Link href="#">Website Design</Link>
-          <Link href="#">Custom Software</Link>
-          <Link href="#">App Development</Link>
-          <Link href="#">SEO</Link>
-          <Link href="#">Google Ads</Link>
-          <Link href="#">Meta Ads</Link>
-          <Link href="#">Product Shoot</Link>
-        </div>
-
-        {/* CTA BLOCK */}
-        <div className={styles.ctaBox}>
-          <h3>Have a project in mind?</h3>
-          <p>Let’s build something powerful together.</p>
-
-          <a href="mailto:hello@levionstudio.com">
-            hello@levionstudio.com
-          </a>
-
-          <button>Start a Project</button>
-        </div>
-
-      </div>
-
-      {/* BOTTOM */}
-      <div className={styles.bottom}>
-        <p>© 2026 Levion Studio. All rights reserved.</p>
       </div>
     </footer>
   );

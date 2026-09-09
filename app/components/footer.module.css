@@ -1,194 +1,626 @@
-/* ===== BASE ===== */
+/* =====================================================
+   FOOTER
+===================================================== */
+
 .footer {
   position: relative;
-  background: #020202;
-  color: #ccc;
-  padding: 100px 0 40px;
+
+  width: 100%;
+
+  background: #111111;
+
+  color: #ffffff;
+
   overflow: hidden;
 }
 
-/* ===== BACKGROUND GLOW ===== */
-.footer::before {
-  content: "";
-  position: absolute;
-  top: -20%;
-  left: -10%;
 
-  width: 120%;
-  height: 120%;
+/* =====================================================
+   CONTAINER
+===================================================== */
 
-  background: radial-gradient(
-    circle,
-    rgba(201,168,106,0.12),
-    transparent 60%
-  );
+.footerContainer {
+  width: min(1360px, calc(100% - 100px));
 
-  pointer-events: none;
-}
-
-/* ===== GRID ===== */
-.container {
-  max-width: 1200px;
   margin: 0 auto;
-  padding: 0 20px;
+}
 
+
+/* =====================================================
+   TOP
+===================================================== */
+
+.footerTop {
   display: grid;
-  grid-template-columns: 2fr 1fr 1fr 1.5fr;
-  gap: 60px;
+
+  grid-template-columns:
+    1.5fr
+    0.7fr
+    1fr
+    1fr;
+
+  gap: 70px;
+
+  padding: 80px 0 65px;
 }
 
-/* ===== BRAND ===== */
-.brand h2 {
-  font-size: 28px;
-  color: #fff;
-}
 
-.brand span {
-  color: #c9a86a;
-}
+/* =====================================================
+   BRAND
+===================================================== */
 
-.brand p {
-  margin-top: 15px;
-  color: #888;
-  line-height: 1.6;
-}
-
-/* SOCIAL */
-.socials {
-  margin-top: 20px;
+.footerBrand {
   display: flex;
-  gap: 15px;
-}
 
-.socials a {
-  font-size: 13px;
-  color: #888;
-  transition: 0.3s;
-}
-
-.socials a:hover {
-  color: #fff;
-}
-
-/* ===== COLUMNS ===== */
-.col {
-  display: flex;
   flex-direction: column;
+
+  align-items: flex-start;
 }
 
-.col h4 {
-  color: #fff;
-  margin-bottom: 20px;
-  font-size: 13px;
-  letter-spacing: 1px;
+
+/* =====================================================
+   LOGO
+===================================================== */
+/* =====================================================
+   FOOTER LOGO
+===================================================== */
+
+.footerLogo {
+  display: inline-flex;
+
+  align-items: center;
+
+  text-decoration: none;
+
+  transition: opacity 0.3s ease;
+}
+
+
+.footerLogo img {
+  display: block;
+
+  width: 200px;
+
+  height: auto;
+
+  max-width: 100%;
+}
+
+
+.footerLogo:hover {
   opacity: 0.8;
 }
 
-.col a {
-  margin-bottom: 10px;
-  font-size: 13px;
-  color: #777;
-  text-decoration: none;
-  transition: 0.3s;
+@media (max-width: 700px) {
+
+  .footerLogo img {
+    width: 135px;
+  }
+
 }
 
-.col a:hover {
-  color: #fff;
-  transform: translateX(6px);
-}
 
-/* ===== CTA BOX ===== */
-.ctaBox {
-  padding: 25px;
-  border-radius: 16px;
+/* Small orange accent */
 
-  background: linear-gradient(
-    135deg,
-    rgba(201,168,106,0.12),
-    rgba(201,168,106,0.02)
-  );
-
-  border: 1px solid rgba(201,168,106,0.3);
-
-  backdrop-filter: blur(10px);
-
-  box-shadow: 0 20px 60px rgba(0,0,0,0.6);
-}
-
-.ctaBox h3 {
-  color: #fff;
-  margin-bottom: 10px;
-}
-
-.ctaBox p {
-  color: #aaa;
-  font-size: 14px;
-  margin-bottom: 15px;
-}
-
-.ctaBox a {
-  display: block;
-  color: #c9a86a;
-  margin-bottom: 15px;
-}
-
-/* BUTTON */
-.ctaBox button {
-  padding: 12px 20px;
-  border-radius: 999px;
-
-  border: none;
-  cursor: pointer;
-
-  background: #c9a86a;
-  color: #000;
-
-  transition: 0.3s;
-}
-
-.ctaBox button:hover {
-  transform: scale(1.05);
-  box-shadow: 0 10px 30px rgba(201,168,106,0.4);
-}
-
-/* ===== DIVIDER LINE ===== */
-.footer::after {
+.footerLogo span::after {
   content: "";
+
   position: absolute;
-  top: 0;
+
+  left: 50%;
+
+  bottom: -6px;
+
+  width: 22px;
+
+  height: 2px;
+
+  transform: translateX(-50%);
+
+  background: #ff5a00;
+
+  border-radius: 10px;
+}
+
+
+/* =====================================================
+   BRAND DESCRIPTION
+===================================================== */
+
+.footerBrand p {
+  margin: 22px 0 20px;
+
+  max-width: 270px;
+
+  color: #858585;
+
+  font-size: 13px;
+
+  line-height: 1.7;
+
+  letter-spacing: -0.01em;
+}
+
+
+/* =====================================================
+   EMAIL
+===================================================== */
+
+.footerEmail {
+  position: relative;
+
+  display: inline-block;
+
+  color: #ffffff;
+
+  text-decoration: none;
+
+  font-size: 13px;
+
+  font-weight: 600;
+
+  transition: color 0.3s ease;
+}
+
+
+.footerEmail::after {
+  content: "";
+
+  position: absolute;
+
   left: 0;
 
+  bottom: -5px;
+
   width: 100%;
+
   height: 1px;
 
-  background: linear-gradient(
-    90deg,
-    transparent,
-    rgba(201,168,106,0.4),
-    transparent
-  );
+  background: #ff5a00;
+
+  transform: scaleX(0);
+
+  transform-origin: right;
+
+  transition: transform 0.3s ease;
 }
 
-/* ===== BOTTOM ===== */
-.bottom {
-  margin-top: 70px;
-  padding-top: 20px;
 
-  border-top: 1px solid rgba(255,255,255,0.05);
-  text-align: center;
-
-  font-size: 13px;
-  color: #666;
+.footerEmail:hover {
+  color: #ff5a00;
 }
 
-/* ===== RESPONSIVE ===== */
-@media (max-width: 900px) {
-  .container {
-    grid-template-columns: 1fr;
-    gap: 40px;
+
+.footerEmail:hover::after {
+  transform: scaleX(1);
+
+  transform-origin: left;
+}
+
+
+/* =====================================================
+   FOOTER COLUMNS
+===================================================== */
+
+.footerColumn {
+  display: flex;
+
+  flex-direction: column;
+
+  align-items: flex-start;
+
+  gap: 12px;
+}
+
+
+/* =====================================================
+   COLUMN HEADING
+===================================================== */
+
+.footerHeading {
+  display: block;
+
+  margin-bottom: 10px;
+
+  color: #666666;
+
+  font-size: 10px;
+
+  font-weight: 700;
+
+  line-height: 1;
+
+  letter-spacing: 0.16em;
+}
+
+
+/* =====================================================
+   COLUMN LINKS
+===================================================== */
+
+.footerColumn a {
+  position: relative;
+
+  color: #aaaaaa;
+
+  text-decoration: none;
+
+  font-size: 12px;
+
+  line-height: 1.4;
+
+  transition:
+    color 0.3s ease,
+    transform 0.3s ease;
+}
+
+
+.footerColumn a:hover {
+  color: #ffffff;
+
+  transform: translateX(4px);
+}
+
+
+/* =====================================================
+   CTA
+===================================================== */
+
+.footerCTA {
+  padding-left: 28px;
+
+  border-left: 1px solid #292929;
+}
+
+
+/* =====================================================
+   CTA TITLE
+===================================================== */
+
+.footerCTA h3 {
+  margin: 0 0 23px;
+
+  color: #ffffff;
+
+  font-family: "Playfair Display", Georgia, serif;
+
+  font-size: 28px;
+
+  font-weight: 500;
+
+  line-height: 1.08;
+
+  letter-spacing: -0.7px;
+}
+
+
+/* =====================================================
+   CTA BUTTON
+===================================================== */
+
+.footerButton {
+  display: inline-flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  gap: 11px;
+
+  padding: 13px 19px;
+
+  border-radius: 50px;
+
+  background: #ff5a00;
+
+  color: #ffffff;
+
+  text-decoration: none;
+
+  font-size: 11px;
+
+  font-weight: 700;
+
+  line-height: 1;
+
+  transition:
+    transform 0.3s ease,
+    background 0.3s ease,
+    color 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+
+.footerButton span {
+  font-size: 16px;
+
+  line-height: 1;
+
+  transition:
+    transform 0.3s ease,
+    color 0.3s ease;
+}
+
+
+.footerButton:hover {
+  background: #ffffff;
+
+  color: #111111;
+
+  transform: translateY(-3px);
+
+  box-shadow:
+    0 12px 30px rgba(255, 90, 0, 0.18);
+}
+
+
+.footerButton:hover span {
+  color: #ff5a00;
+
+  transform: translate(2px, -2px);
+}
+
+
+/* =====================================================
+   BOTTOM
+===================================================== */
+
+.footerBottom {
+  min-height: 65px;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: space-between;
+
+  gap: 20px;
+
+  border-top: 1px solid #292929;
+}
+
+
+/* =====================================================
+   COPYRIGHT
+===================================================== */
+
+.footerBottom p {
+  margin: 0;
+
+  color: #606060;
+
+  font-size: 10px;
+
+  line-height: 1.4;
+}
+
+
+/* =====================================================
+   LEGAL
+===================================================== */
+
+.footerLegal {
+  display: flex;
+
+  align-items: center;
+
+  gap: 12px;
+}
+
+
+.footerLegal a {
+  color: #606060;
+
+  text-decoration: none;
+
+  font-size: 10px;
+
+  transition: color 0.3s ease;
+}
+
+
+.footerLegal a:hover {
+  color: #ffffff;
+}
+
+
+.footerLegal span {
+  color: #3f3f3f;
+
+  font-size: 9px;
+}
+
+
+/* =====================================================
+   TABLET
+===================================================== */
+
+@media (max-width: 1100px) {
+
+  .footerContainer {
+    width: calc(100% - 60px);
   }
 
-  .ctaBox {
-    text-align: center;
+
+  .footerTop {
+    grid-template-columns:
+      1.4fr
+      0.8fr
+      1fr;
+
+    gap: 45px;
+
+    padding: 70px 0 55px;
   }
+
+
+  .footerCTA {
+    grid-column: span 3;
+
+    padding: 28px 0 0;
+
+    border-left: none;
+
+    border-top: 1px solid #292929;
+  }
+
+}
+
+
+/* =====================================================
+   MOBILE
+===================================================== */
+
+@media (max-width: 700px) {
+
+  .footerContainer {
+    width: calc(100% - 32px);
+  }
+
+
+  .footerTop {
+    grid-template-columns: 1fr 1fr;
+
+    gap: 42px 25px;
+
+    padding: 55px 0 45px;
+  }
+
+
+  /* BRAND FULL WIDTH */
+
+  .footerBrand {
+    grid-column: span 2;
+  }
+
+
+  .footerLogo {
+    font-size: 28px;
+
+    letter-spacing: -1.5px;
+  }
+
+
+  .footerBrand p {
+    max-width: 260px;
+
+    margin: 17px 0;
+
+    font-size: 12px;
+  }
+
+
+  .footerEmail {
+    font-size: 12px;
+  }
+
+
+  /* COLUMNS */
+
+  .footerHeading {
+    margin-bottom: 8px;
+
+    font-size: 9px;
+  }
+
+
+  .footerColumn {
+    gap: 10px;
+  }
+
+
+  .footerColumn a {
+    font-size: 11px;
+  }
+
+
+  /* CTA */
+
+  .footerCTA {
+    grid-column: span 2;
+
+    padding: 28px 0 0;
+
+    border-top: 1px solid #292929;
+
+    border-left: none;
+  }
+
+
+  .footerCTA h3 {
+    margin-bottom: 18px;
+
+    font-size: 25px;
+  }
+
+
+  .footerButton {
+    padding: 13px 18px;
+
+    font-size: 11px;
+  }
+
+
+  /* BOTTOM */
+
+  .footerBottom {
+    min-height: 80px;
+
+    flex-direction: column;
+
+    align-items: flex-start;
+
+    justify-content: center;
+
+    gap: 9px;
+  }
+
+}
+
+
+/* =====================================================
+   SMALL MOBILE
+===================================================== */
+
+@media (max-width: 420px) {
+
+  .footerContainer {
+    width: calc(100% - 24px);
+  }
+
+
+  .footerTop {
+    gap: 35px 18px;
+
+    padding: 48px 0 40px;
+  }
+
+
+  .footerLogo {
+    font-size: 26px;
+  }
+
+
+  .footerBrand p {
+    font-size: 11px;
+
+    line-height: 1.65;
+  }
+
+
+  .footerColumn a {
+    font-size: 10.5px;
+  }
+
+
+  .footerCTA h3 {
+    font-size: 23px;
+  }
+
+
+  .footerBottom p,
+  .footerLegal a {
+    font-size: 9px;
+  }
+
 }
