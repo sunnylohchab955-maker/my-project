@@ -1,376 +1,245 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import styles from "./header.module.css";
-import Button from "./Button/button";
 
-const featureCards = [
+const services = [
   {
-    title: "Web Design",
-    description: "Premium UI/UX experiences crafted to grow your business.",
-    href: "/website-design",
+  title: "Shopify Websites",
+  description: "High-converting online stores.",
+  href: "/shopify-websites",
+},
+  {
+    title: "WordPress Websites",
+    description: "Fast sites you can manage yourself.",
+    href: "/wordpress",
   },
   {
-    title: "Development",
-    description: "Modern websites and web apps built for performance.",
-    href: "/development",
-  },
-  {
-    title: "Marketing",
-    description: "SEO, Google Ads and growth strategies that convert.",
-    href: "/marketing",
-  },
-];
-
-
-
-const navLinks = [
-  {
-    label: "Home",
-    href: "/",
-  },
-  {
-    label: "Work",
-    href: "/portfolio",
-  },
-  {
-    label: "About",
-    href: "/about",
+    title: "Code Websites",
+    description: "Custom-coded websites and web apps.",
+    href: "/code-websites",
   },
 ];
 
 export default function Header() {
   const [scrolled, setScrolled] = useState(false);
-
   const [mobileOpen, setMobileOpen] = useState(false);
-
   const [mobileServicesOpen, setMobileServicesOpen] = useState(false);
+  const [servicesOpen, setServicesOpen] = useState(false);
+  const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
-  const [darkMode, setDarkMode] = useState(true);
+  const openServices = () => {
+    if (closeTimer.current) clearTimeout(closeTimer.current);
+    setServicesOpen(true);
+  };
+
+  const closeServices = () => {
+    if (closeTimer.current) clearTimeout(closeTimer.current);
+    closeTimer.current = setTimeout(() => setServicesOpen(false), 160);
+  };
 
   useEffect(() => {
-    const onScroll = () => {
-      setScrolled(window.scrollY > 40);
-    };
-
+    const onScroll = () => setScrolled(window.scrollY > 40);
     onScroll();
-
-    window.addEventListener("scroll", onScroll);
-
+    window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
   useEffect(() => {
-    document.body.style.overflow = mobileOpen ? "hidden" : "";
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setServicesOpen(false);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      if (closeTimer.current) clearTimeout(closeTimer.current);
+    };
+  }, []);
 
+  useEffect(() => {
+    document.body.style.overflow = mobileOpen ? "hidden" : "";
     return () => {
       document.body.style.overflow = "";
     };
   }, [mobileOpen]);
 
-  const toggleTheme = () => {
-    setDarkMode((prev) => !prev);
+  const closeMobile = () => {
+    setMobileOpen(false);
+    setMobileServicesOpen(false);
   };
 
   return (
-    <header
-      className={`${styles.header} ${
-        scrolled ? styles.scrolled : ""
-      }`}
-    >
-      <div className={styles.container}>
+    <header className={`${styles.header} ${scrolled ? styles.scrolled : ""}`}>
+      {/* ========== BAR ========== */}
+      <div className={styles.pill}>
         {/* LOGO */}
-
-        <Link
-          href="/"
-          className={styles.logo}
-          aria-label="LeviconX"
-        >
+        <Link href="/" className={styles.logo} aria-label="Levicon" onClick={closeMobile}>
           <Image
-            src="/new.png"
-            alt="LeviconX"
-            width={280}
-            height={100}
+            src="/images/levicon-logo.png"
+            alt="Levicon"
+            width={212}
+            height={50}
             priority
             className={styles.logoImage}
           />
         </Link>
 
-        {/* DESKTOP NAVIGATION */}
+        {/* DESKTOP NAV */}
+        <nav className={styles.nav} aria-label="Primary Navigation">
+          <Link href="/" className={styles.navLink}>
+            Home
+          </Link>
 
-        <nav
-          className={styles.nav}
-          aria-label="Primary Navigation"
-        >
-          {navLinks.slice(0, 2).map((item) => (
-            <Link
-              key={item.href}
-              href={item.href}
-              className={styles.navLink}
+          <Link href="/portfolio" className={styles.navLink}>
+            Work
+          </Link>
+
+          {/* SERVICES DROPDOWN */}
+          <div
+            className={styles.dropWrap}
+            onMouseEnter={openServices}
+            onMouseLeave={closeServices}
+          >
+            <button
+              type="button"
+              className={`${styles.navLink} ${styles.navButton} ${
+                servicesOpen ? styles.navActive : ""
+              }`}
+              aria-haspopup="true"
+              aria-expanded={servicesOpen}
+              onClick={openServices}
             >
-              {item.label}
-            </Link>
-          ))}
+              Services
+              <svg
+                className={`${styles.chevron} ${servicesOpen ? styles.chevronOpen : ""}`}
+                viewBox="0 0 12 12"
+                fill="none"
+              >
+                <path
+                  d="M3 4.5L6 7.5L9 4.5"
+                  stroke="currentColor"
+                  strokeWidth="1.4"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+              </svg>
+            </button>
 
-          {/* SERVICES */}
+            <div className={`${styles.drop} ${servicesOpen ? styles.dropOpen : ""}`}>
+              <div className={styles.dropBox}>
+                {services.map((s, i) => (
+                  <Link
+                    key={s.title}
+                    href={s.href}
+                    className={styles.dropItem}
+                    onClick={() => setServicesOpen(false)}
+                  >
+                    <span className={styles.dropNo}>0{i + 1}</span>
 
-          <div className={styles.megaParent}>
-  <button className={styles.navButton}>
-    Services
+                    <span className={styles.dropText}>
+                      <strong>{s.title}</strong>
+                      <small>{s.description}</small>
+                    </span>
 
-    <svg
-      className={styles.chevron}
-      viewBox="0 0 12 12"
-      fill="none"
-    >
-      <path
-        d="M3 4.5L6 7.5L9 4.5"
-        stroke="currentColor"
-        strokeWidth="1.4"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-    </svg>
-  </button>
-
-  <div className={styles.megaMenu}>
-    {/* FEATURE CARDS */}
-
-    <div className={styles.featureGrid}>
-      {featureCards.map((card) => (
-        <Link
-          key={card.title}
-          href={card.href}
-          className={styles.featureCard}
-        >
-          <div className={styles.featureContent}>
-            <span className={styles.featureLabel}>
-              Featured
-            </span>
-
-            <h3>{card.title}</h3>
-
-            <p>{card.description}</p>
+                    <span className={styles.dropArrow}>→</span>
+                  </Link>
+                ))}
+              </div>
+            </div>
           </div>
 
-          <span className={styles.featureArrow}>
-  <svg
-    width="22"
-    height="22"
-    viewBox="0 0 24 24"
-    fill="none"
-  >
-    <path
-      d="M6 12H18"
-      stroke="currentColor"
-      strokeWidth="2"
-      strokeLinecap="round"
-    />
-    <path
-      d="M13 7L18 12L13 17"
-      stroke="currentColor"
-      strokeWidth="2"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    />
-  </svg>
-</span>
-        </Link>
-      ))}
-    </div>
+          <Link href="/about" className={styles.navLink}>
+            About
+          </Link>
+        </nav>
 
-    {/* SERVICES */}
+        {/* RIGHT SIDE */}
+        <div className={styles.actions}>
+          <Link href="/contact" className={styles.cta}>
+            Start Project
+          </Link>
 
-    
-  </div>
-</div>
+          <button
+            className={`${styles.menuToggle} ${mobileOpen ? styles.menuToggleOpen : ""}`}
+            onClick={() => setMobileOpen(!mobileOpen)}
+            aria-label="Menu"
+            type="button"
+          >
+            <span></span>
+            <span></span>
+            <span></span>
+          </button>
+        </div>
+      </div>
 
-<Link
-  href="/about"
-  className={styles.navLink}
->
-  About
-</Link>
+      {/* ========== MOBILE MENU ========== */}
+      <div className={`${styles.mobilePanel} ${mobileOpen ? styles.mobilePanelOpen : ""}`}>
+        <nav className={styles.mobileNav}>
+          <Link href="/" onClick={closeMobile}>
+            Home
+          </Link>
 
-</nav>
+          <Link href="/portfolio" onClick={closeMobile}>
+            Work
+          </Link>
 
-<div className={styles.actions}>
- 
+          <button
+            className={styles.mobileServicesToggle}
+            onClick={() => setMobileServicesOpen(!mobileServicesOpen)}
+            type="button"
+          >
+            <span>Services</span>
+            <svg
+              className={`${styles.mobileChevron} ${
+                mobileServicesOpen ? styles.mobileChevronOpen : ""
+              }`}
+              width="18"
+              height="18"
+              viewBox="0 0 24 24"
+              fill="none"
+            >
+              <path
+                d="M6 9L12 15L18 9"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+            </svg>
+          </button>
 
-  <div className={styles.desktopCTA}>
-  <Button href="/contact">
-    Start Project
-  </Button>
-</div>
+          <div
+            className={`${styles.mobileServicesList} ${
+              mobileServicesOpen ? styles.mobileServicesListOpen : ""
+            }`}
+          >
+            {services.map((s) => (
+              <Link
+                key={s.title}
+                href={s.href}
+                className={styles.mobileServiceItem}
+                onClick={closeMobile}
+              >
+                <div>
+                  <h4>{s.title}</h4>
+                  <p>{s.description}</p>
+                </div>
+                <span className={styles.serviceArrow}>→</span>
+              </Link>
+            ))}
+          </div>
 
-<button
-  className={`${styles.menuToggle} ${
-    mobileOpen ? styles.menuToggleOpen : ""
-  }`}
-  onClick={() => setMobileOpen(!mobileOpen)}
-  aria-label="Menu"
->
+          <Link href="/about" onClick={closeMobile}>
+            About
+          </Link>
 
-  <span></span>
-  <span></span>
-  <span></span>
-
-</button>
-
-</div>
-
-
-{/* ===========================
-MOBILE MENU
-=========================== */}
-
-<div
-  className={`${styles.mobilePanel} ${
-    mobileOpen ? styles.mobilePanelOpen : ""
-  }`}
->
-
-  <nav className={styles.mobileNav}>
-
-    <Link
-      href="/"
-      onClick={() => {
-        setMobileOpen(false);
-        setMobileServicesOpen(false);
-      }}
-    >
-      Home
-    </Link>
-
-    <Link
-      href="/portfolio"
-      onClick={() => {
-        setMobileOpen(false);
-        setMobileServicesOpen(false);
-      }}
-    >
-      Work
-    </Link>
-
-    {/* SERVICES */}
-
-    <button
-      className={styles.mobileServicesToggle}
-      onClick={() =>
-        setMobileServicesOpen(!mobileServicesOpen)
-      }
-    >
-
-      <span>Services</span>
-
-      <svg
-  className={`${styles.mobileChevron} ${
-    mobileServicesOpen ? styles.mobileChevronOpen : ""
-  }`}
-  width="18"
-  height="18"
-  viewBox="0 0 24 24"
-  fill="none"
->
-  <path
-    d="M6 9L12 15L18 9"
-    stroke="currentColor"
-    strokeWidth="2"
-    strokeLinecap="round"
-    strokeLinejoin="round"
-  />
-</svg>
-
-    </button>
-
-    <div
-  className={`${styles.mobileServicesList} ${
-    mobileServicesOpen
-      ? styles.mobileServicesListOpen
-      : ""
-  }`}
->
-
-  <Link
-    href="/website-design"
-    className={styles.mobileServiceItem}
-    onClick={() => {
-      setMobileOpen(false);
-      setMobileServicesOpen(false);
-    }}
-  >
-    <div>
-      <h4>Website Design</h4>
-      <p>Premium websites for modern businesses.</p>
-    </div>
-
-    <span className={styles.serviceArrow}>→</span>
-  </Link>
-
-  <Link
-    href="/development"
-    className={styles.mobileServiceItem}
-    onClick={() => {
-      setMobileOpen(false);
-      setMobileServicesOpen(false);
-    }}
-  >
-    <div>
-      <h4>Development</h4>
-      <p>High-performance websites & web apps.</p>
-    </div>
-
-    <span className={styles.serviceArrow}>→</span>
-  </Link>
-
-  <Link
-    href="/marketing"
-    className={styles.mobileServiceItem}
-    onClick={() => {
-      setMobileOpen(false);
-      setMobileServicesOpen(false);
-    }}
-  >
-    <div>
-      <h4>Marketing</h4>
-      <p>SEO, Google Ads & growth strategies.</p>
-    </div>
-
-    <span className={styles.serviceArrow}>→</span>
-  </Link>
-
-</div>
-
-    <Link
-      href="/about"
-      onClick={() => {
-        setMobileOpen(false);
-        setMobileServicesOpen(false);
-      }}
-    >
-      About
-    </Link>
-
-    <div className={styles.mobileButton}>
-
-      <Button href="/contact">
-        Start Project
-      </Button>
-
-    </div>
-
-     </nav>
-
-  </div>
-
-
-
-</div>
-
-
-</header>
-
+          <Link href="/contact" className={styles.mobileCta} onClick={closeMobile}>
+            Start Project
+          </Link>
+        </nav>
+      </div>
+    </header>
   );
 }

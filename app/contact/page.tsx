@@ -1,1119 +1,422 @@
- "use client";
+"use client";
 
-import "./contact.css";
+import { useRef, useState } from "react";
+import { motion } from "framer-motion";
 import { supabase } from "@/lib/supabase";
-import {
-  Clock3,
-  Video,
-  Globe,
-  BadgeCheck,
-  ArrowLeft,
-  CalendarDays,
-} from "lucide-react";
-import { useEffect, useMemo, useState } from "react";
+import styles from "./contact.module.css";
+
+const EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
+
+const WHATSAPP =
+  "https://wa.me/919654453575?text=Hi%20Levicon%2C%20I%20want%20to%20build%20a%20website.";
+const EMAIL = "leviconx@gmail.com";
+const INSTAGRAM = "https://www.instagram.com/leviconx/";
+const FACEBOOK = "https://www.facebook.com/people/LeviconX/61592074585000/";
+
+const SERVICES = ["Shopify Website", "WordPress Website", "Code Website", "Not sure yet"];
+const BUDGETS = ["Under ₹15K", "₹15K - ₹40K", "₹40K - ₹1L", "₹1L+", "Not sure yet"];
+
+type Form = {
+  name: string;
+  email: string;
+  phone: string;
+  company: string;
+  service: string;
+  budget: string;
+  message: string;
+  trap: string;
+};
+
+type Errors = Partial<Record<"name" | "email" | "phone" | "service", string>>;
+
+const EMPTY: Form = {
+  name: "",
+  email: "",
+  phone: "",
+  company: "",
+  service: "",
+  budget: "",
+  message: "",
+  trap: "",
+};
+
 export default function ContactPage() {
+  const [form, setForm] = useState<Form>(EMPTY);
+  const [errors, setErrors] = useState<Errors>({});
+  const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
+  const saved = useRef(false);
 
-
-  const today = new Date();
-
-  const [currentMonth, setCurrentMonth] = useState(
-    new Date(today.getFullYear(), today.getMonth(), 1)
-  );
-
-  const [selectedDate, setSelectedDate] =
-    useState<Date | null>(null);
-
-  const [selectedTime, setSelectedTime] =
-    useState("");
-
-  const [step, setStep] = useState(1);
-
-  const [name, setName] = useState("");
-
-  const [email, setEmail] = useState("");
-
-  const [phone, setPhone] = useState("");
-
-  const [company, setCompany] = useState("");
-
-  const [service, setService] = useState("");
-
-  const [budget, setBudget] = useState("");
-
-  const [message, setMessage] = useState("");
-
-  const [errors, setErrors] = useState({
-    name: "",
-    email: "",
-    phone: "",
-    service: "",
-    budget: "",
-  });
-
-  const [bookedTimes, setBookedTimes] = useState<string[]>([]);
-
-  function validateForm() {
-
-    const newErrors = {
-      name: "",
-      email: "",
-      phone: "",
-      service: "",
-      budget: "",
-    };
-
-    let valid = true;
-
-    if (!name.trim()) {
-      newErrors.name = "Please enter your name.";
-      valid = false;
-    }
-
-    if (!email.trim()) {
-      newErrors.email = "Please enter your email.";
-      valid = false;
-    } else if (
-      !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)
-    ) {
-      newErrors.email = "Please enter a valid email.";
-      valid = false;
-    }
-
-    if (!phone.trim()) {
-      newErrors.phone = "Please enter your phone.";
-      valid = false;
-    } else if (
-      !/^[0-9]{10}$/.test(phone.replace(/\D/g, ""))
-    ) {
-      newErrors.phone =
-        "Please enter a valid 10-digit phone number.";
-      valid = false;
-    }
-
-    if (!service) {
-      newErrors.service = "Please select a service.";
-      valid = false;
-    }
-
-    if (!budget) {
-      newErrors.budget = "Please select a budget.";
-      valid = false;
-    }
-
-    setErrors(newErrors);
-
-    return valid;
+  function set<K extends keyof Form>(key: K, value: Form[K]) {
+    setForm((f) => ({ ...f, [key]: value }));
+    if (key in errors) setErrors((e) => ({ ...e, [key]: undefined }));
   }
 
-  const availableTimes = [
+  function validate() {
+    const next: Errors = {};
 
-    "09:00 AM",
-    "09:30 AM",
+    if (!form.name.trim()) next.name = "Please enter your name.";
 
-    "10:00 AM",
-    "10:30 AM",
+    if (!form.email.trim()) next.email = "Please enter your email.";
+    else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email))
+      next.email = "Please enter a valid email.";
 
-    "11:00 AM",
-    "11:30 AM",
+    const digits = form.phone.replace(/\D/g, "");
+    if (!form.phone.trim()) next.phone = "Please enter your phone number.";
+    else if (digits.length < 10 || digits.length > 13)
+      next.phone = "Please enter a valid phone number.";
 
-    "01:00 PM",
-    "01:30 PM",
+    if (!form.service) next.service = "Please choose what you need.";
 
-    "02:00 PM",
-    "02:30 PM",
+    setErrors(next);
+    return Object.keys(next).length === 0;
+  }
 
-    "03:00 PM",
-    "03:30 PM",
+  async function onSubmit(e: React.FormEvent) {
+    e.preventDefault();
+    if (status === "sending") return;
 
-    "04:00 PM",
-    "04:30 PM",
-
-  ];
-
-  const calendarDays = useMemo(() => {
-
-    const year = currentMonth.getFullYear();
-
-    const month = currentMonth.getMonth();
-
-    const firstDay = new Date(
-      year,
-      month,
-      1
-    ).getDay();
-
-    const daysInMonth = new Date(
-      year,
-      month + 1,
-      0
-    ).getDate();
-
-    const items = [];
-
-    for (let i = 0; i < firstDay; i++) {
-      items.push(null);
+    // hidden field only bots fill in
+    if (form.trap) {
+      setStatus("sent");
+      return;
     }
 
-    for (let i = 1; i <= daysInMonth; i++) {
-      items.push(new Date(year, month, i));
+    if (!validate()) return;
+
+    setStatus("sending");
+
+    try {
+      // 1) save the enquiry (only once, even if the person retries)
+      if (!saved.current) {
+        const { error } = await supabase.from("bookings").insert([
+          {
+            name: form.name.trim(),
+            email: form.email.trim(),
+            phone: form.phone.trim(),
+            company: form.company.trim(),
+            service: form.service,
+            budget: form.budget || "Not specified",
+            message: form.message.trim(),
+            booking_date: null,
+            booking_time: null,
+            status: "Pending",
+          },
+        ]);
+
+        if (error) console.error("Supabase:", error.message);
+        else saved.current = true;
+      }
+
+      // 2) send the email (this is what actually reaches you)
+      const res = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name: form.name.trim(),
+          email: form.email.trim(),
+          phone: form.phone.trim(),
+          company: form.company.trim(),
+          service: form.service,
+          budget: form.budget || "Not specified",
+          message: form.message.trim(),
+          selectedDate: "No call booked yet (website enquiry)",
+          selectedTime: "-",
+        }),
+      });
+
+      if (!res.ok) throw new Error("Email request failed");
+
+      setStatus("sent");
+    } catch (err) {
+      console.error(err);
+      setStatus("error");
     }
-
-    return items;
-
-  }, [currentMonth]);
-
-  const previousMonth = () => {
-
-    setCurrentMonth(
-      new Date(
-        currentMonth.getFullYear(),
-        currentMonth.getMonth() - 1,
-        1
-      )
-    );
-
-  };
-
-  const nextMonth = () => {
-
-    setCurrentMonth(
-      new Date(
-        currentMonth.getFullYear(),
-        currentMonth.getMonth() + 1,
-        1
-      )
-    );
-
-  };
-
-  const visibleTimes = availableTimes.filter((time) => {
-
-  // Hide booked slots
-  if (
-    bookedTimes.some(
-      (t) => t.trim().toUpperCase() === time.trim().toUpperCase()
-    )
-  ) {
-    return false;
   }
-
-  // Show all slots until a date is selected
-  if (!selectedDate) return true;
-
-  // If selected date is NOT today, show remaining slots
-  const now = new Date();
-
-  if (
-    now.toDateString() !==
-    selectedDate.toDateString()
-  ) {
-    return true;
-  }
-
-  // For today, hide past times
-  const [clock, period] = time.split(" ");
-
-  let [hour, minute] = clock.split(":").map(Number);
-
-  if (period === "PM" && hour !== 12) hour += 12;
-  if (period === "AM" && hour === 12) hour = 0;
-
-  const slot = new Date();
-
-  slot.setHours(hour, minute, 0, 0);
-
-  return slot > now;
-
-});
-
-  console.log(step);
-
-
-  useEffect(() => {
-  if (!selectedDate) return;
-
-  async function loadAvailability() {
-    const dateObj = selectedDate!;
-
-const year = dateObj.getFullYear();
-const month = String(dateObj.getMonth() + 1).padStart(2, "0");
-const day = String(dateObj.getDate()).padStart(2, "0");
-
-const date = `${year}-${month}-${day}`;
-
-    const res = await fetch(
-      `/api/availability?date=${date}`
-    );
-
-    const events = await res.json();
-
-    const booked = events.map((event: any) => {
-  const start = new Date(event.start);
-
-  const formatted = start.toLocaleTimeString("en-US", {
-    hour: "2-digit",
-    minute: "2-digit",
-    hour12: true,
-    timeZone: "Asia/Kolkata",
-  });
-
-  return formatted.toUpperCase();
-});
-
-console.log("Booked:", booked);
-
-
-
-    setBookedTimes(booked);
-    console.log("Booked Times:", booked);
-  console.log("Booked:", booked);
-  }
-
-
-
-  loadAvailability();
-
-}, [selectedDate]);
-
-
-  async function confirmBooking() {
-
-  const { error } = await supabase
-    .from("bookings")
-    .insert([
-      {
-        name,
-        email,
-        phone,
-        company,
-        service,
-        budget,
-        message,
-        booking_date: selectedDate
-          ?.toISOString()
-          .split("T")[0],
-
-        booking_time: selectedTime,
-
-        status: "Pending",
-      },
-    ]);
-
-  if (error) {
-    console.error(error);
-    alert("Something went wrong.");
-    return;
-  }
-await fetch("/api/send-email", {
-
-  method: "POST",
-
-  headers: {
-    "Content-Type": "application/json",
-  },
-
-  body: JSON.stringify({
-
-    name,
-    email,
-    phone,
-    company,
-    service,
-    budget,
-    message,
-
-    selectedDate: selectedDate
-      ?.toLocaleDateString("en-IN", {
-        weekday: "long",
-        day: "numeric",
-        month: "long",
-        year: "numeric",
-      }),
-
-    selectedTime,
-
-  }),
-
-});
-  setStep(4);
-}
 
   return (
-
-    <main className="contactPage">
-
-      {/* Hero */}
-
-      <section className="contactHero">
-
-        <span className="contactBadge">
-          Book a Discovery Call
-        </span>
-
-        <h1>
-          Let's Build Something
-          <br />
-          Amazing Together.
-        </h1>
-
-        
-  
-      </section>
-
-      {/* Booking Layout */}
-
- <section className="bookingWrapper">
-
-  {step === 1 ? (
-
-    <div className="bookingCard">
-
-          {/* Left */}
-
-          <aside className="bookingSidebar">
-
-  <div className="hostProfile">
-
-  <div className="hostAvatar">
-
-    <img
-      src="/images/logo-icon.png"
-      alt="LeviconX"
-    />
-
-  </div>
-
-  <div>
-
-    
-
-    <h3>
-      LeviconX
-    </h3>
-
-    <p className="hostSub">
-      Premium Digital Agency
-    </p>
-
-  </div>
-
-</div>
-
-  <div className="meetingDetails">
-
-  <div className="detailItem">
-
-    <div className="detailIcon">
-      <Clock3 size={20} strokeWidth={2} />
-    </div>
-
-    <div>
-      <strong>30 Minutes</strong>
-      <small>Discovery Call</small>
-    </div>
-
-  </div>
-
-  <div className="detailItem">
-
-    <div className="detailIcon">
-      <Video size={20} strokeWidth={2} />
-    </div>
-
-    <div>
-      <strong>Google Meet</strong>
-      <small>Video Conference</small>
-    </div>
-
-  </div>
-
-  <div className="detailItem">
-
-    <div className="detailIcon">
-      <Globe size={20} strokeWidth={2} />
-    </div>
-
-    <div>
-      <strong>Asia/Kolkata</strong>
-      <small>GMT +05:30</small>
-    </div>
-
-  </div>
-
-  <div className="detailItem">
-
-    <div className="detailIcon">
-      <BadgeCheck size={20} strokeWidth={2} />
-    </div>
-
-    <div>
-      <strong>Free Consultation</strong>
-      <small>No hidden charges</small>
-    </div>
-
-  </div>
-
-</div> 
-
-</aside>
-
-          {/* Center */}
-
-          <div className="bookingCalendar">
-
-   <div className="calendarHeader">
-
-  <h3>
-    {currentMonth.toLocaleString("default", {
-      month: "long",
-      year: "numeric",
-    })}
-  </h3>
-
-  <div className="calendarNav">
-
-    <button
-      className="calendarArrow"
-      onClick={previousMonth}
-    >
-      ←
-    </button>
-
-    <button
-      className="calendarArrow"
-      onClick={nextMonth}
-    >
-      →
-    </button>
-
-  </div>
-
-</div>
-
-<div className="weekDays">
-
-  <span>SUN</span>
-  <span>MON</span>
-  <span>TUE</span>
-  <span>WED</span>
-  <span>THU</span>
-  <span>FRI</span>
-  <span>SAT</span>
-
-</div>
-
-<div className="calendarGrid">
-
-  {calendarDays.map((day, index) => {
-
-    if (!day) {
-      return (
-        <span
-          key={index}
-          className="empty"
-        />
-      );
-    }
-
-    const todayOnly = new Date();
-    todayOnly.setHours(0, 0, 0, 0);
-
-    const currentDay = new Date(day);
-    currentDay.setHours(0, 0, 0, 0);
-
-    const isPast = currentDay < todayOnly;
-
-    const isToday =
-      currentDay.getTime() === todayOnly.getTime();
-
-    const isSelected =
-      selectedDate &&
-      currentDay.getTime() ===
-      selectedDate.getTime();
-
-    return (
-
-      <button
-        key={index}
-        disabled={isPast}
-       onClick={() => {
-
-  setSelectedDate(day);
-
-}}
-        
-        className={`day
-          ${isSelected ? "active" : ""}
-          ${isToday ? "today" : ""}
-          ${isPast ? "disabled" : ""}
-        `}
-      >
-        {day.getDate()}
-      </button>
-
-    );
-
-  })}
-
-</div>
-  
-
-</div>
-
-          {/* Right */}
-
-          <div className="bookingSlots">
-
-             <h3>
-
-               {selectedDate
-               ? "Available Times"
-               : "Select a Date"}
-
-                </h3>
-
-                 {!selectedDate ? (
-
-    <div className="emptySlots">
-
-      Choose a date from the calendar
-      to view available times.
-
-    </div>
-
-  ) : (
-
-    <div className="timeGrid">
-
-      {visibleTimes.map((time) => (
-
-        <button
-
-          key={time}
-
-          className={`timeButton ${
-            selectedTime === time
-              ? "activeTime"
-              : ""
-          }`}
-
-          onClick={() => {
-
-  setSelectedTime(time);
-
-  setStep(2);
-
-}}
-
+    <main className={styles.page}>
+      <div className={styles.grid} />
+      <div className={styles.glow} />
+
+      <div className={styles.inner}>
+        {/* ---------------- LEFT ---------------- */}
+        <motion.div
+          className={styles.left}
+          initial={{ opacity: 0, y: 40 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.9, ease: EASE }}
         >
-
-          {time}
-
-        </button>
-
-      ))}
-
-    </div>
-
-  )}
-
-</div>
-
-                 </div>
-   ) : step === 2 ? (
-
-    <div className="bookingCard">
-
-  {/* Left */}
- 
-  <aside className="bookingSidebar">
-
-    <div className="hostProfile">
-
-      <div className="hostAvatar">
-        L
-      </div>
-
-      <div>
-
-        <span className="hostLabel">
-          LeviconX
-        </span>
-
-        <h3>
-          Discovery Call
-        </h3>
-
-      </div>
-
-    </div>
-
-    <div className="meetingInfo">
-
-      <h2>
-        Your Booking
-      </h2>
-
-    </div>
-
-    <div className="meetingDetails">
-
-  <div className="detailItem">
-
-    <div className="detailIcon">
-  <CalendarDays size={22} strokeWidth={2} />
-</div>
-
-    <div>
-
-      <strong>
-        {selectedDate?.toLocaleDateString("en-IN",{
-          weekday:"long"
-        })}
-      </strong>
-
-      <small>
-
-        {selectedDate?.toLocaleDateString("en-IN",{
-          day:"numeric",
-          month:"long",
-          year:"numeric"
-        })}
-
-      </small>
-
-    </div>
-
-  </div>
-
-  <div className="detailItem">
-
-    <div className="detailIcon">
-  <Clock3 size={22} strokeWidth={2} />
-</div>
-
-    <div>
-
-      <strong>{selectedTime}</strong>
-
-      <small>30 Minutes</small>
-
-    </div>
-
-  </div>
-
-  <div className="detailItem">
-
-    <div className="detailIcon">
-  <Video size={22} strokeWidth={2} />
-</div>
-
-    <div>
-
-      <strong>Google Meet</strong>
-
-      <small>Meeting link after confirmation</small>
-
-    </div>
-
-  </div>
-
-</div>
-
-   <button
-  className="backButton"
-  onClick={() => setStep(1)}
->
-  <ArrowLeft size={18} />
-  Back
-</button>
-
-  </aside>
-
-  {/* Right */}
-
- <div className="bookingForm">
-
-  <h2>
-    Let's get to know you.
-  </h2>
-
-  <p className="formIntro">
-    Tell us a little about your project and we'll prepare
-    everything before our meeting.
-  </p>
-
-  <div className="premiumForm">
-
-    <div className="formRow">
-
-  <label>My name is</label>
-
-  <input
-    type="text"
-    placeholder="Sunny Lohchab"
-    value={name}
-    onChange={(e) => setName(e.target.value)}
-  />
-
-  {errors.name && (
-    <span className="errorText">
-      {errors.name}
-    </span>
-  )}
-
-</div>
-
-<div className="formRow">
-
-  <label>Email</label>
-
-  <input
-    type="email"
-    placeholder="hello@example.com"
-    value={email}
-    onChange={(e) => setEmail(e.target.value)}
-  />
-
-  {errors.email && (
-    <span className="errorText">
-      {errors.email}
-    </span>
-  )}
-
-</div>
-
-<div className="formRow">
-
-  <label>Phone</label>
-
-  <input
-    type="tel"
-    placeholder="+91 98765 43210"
-    value={phone}
-    onChange={(e) => setPhone(e.target.value)}
-  />
-
-  {errors.phone && (
-    <span className="errorText">
-      {errors.phone}
-    </span>
-  )}
-
-</div>
-
-<div className="formRow">
-
-  <label>Company</label>
-
-  <input
-    type="text"
-    placeholder="Your Company"
-    value={company}
-    onChange={(e) => setCompany(e.target.value)}
-  />
-
-</div>
-
-<div className="formRow">
-
-  <label>I need</label>
-
-  <select
-    value={service}
-    onChange={(e) => setService(e.target.value)}
-  >
-
-    <option value="">
-      Select Service
-    </option>
-
-    <option>
-      Website Design (UI & UX)
-    </option>
-
-    <option>
-      Web Development
-    </option>
-
-    <option>
-      Branding
-    </option>
-
-    <option>
-      SEO
-    </option>
-
-  </select>
-
-  {errors.service && (
-    <span className="errorText">
-      {errors.service}
-    </span>
-  )}
-
-</div>
-
-<div className="formRow">
-
-  <label>Budget</label>
-
-  <select
-    value={budget}
-    onChange={(e) => setBudget(e.target.value)}
-  >
-
-    <option value="">
-      Select Budget
-    </option>
-
-    <option>
-      ₹50K - ₹1L
-    </option>
-
-    <option>
-      ₹1L - ₹3L
-    </option>
-
-    <option>
-      ₹3L+
-    </option>
-
-  </select>
-
-  {errors.budget && (
-    <span className="errorText">
-      {errors.budget}
-    </span>
-  )}
-
-</div>
-
-<div className="formRow textareaRow">
-
-  <label>Project</label>
-
-  <textarea
-    placeholder="Tell us about your project..."
-    value={message}
-    onChange={(e) => setMessage(e.target.value)}
-  />
-
-</div>
-
-<button
-  className="submitButton"
-  onClick={() => {
-
-    if (validateForm()) {
-
-      setStep(3);
-
-    }
-
-  }}
->
-
-  Review Booking
-
-</button>
-
-  </div>
-
-</div>
-
-  </div>
-
-) : step === 3 ? (
-
-  <div className="bookingCard reviewBookingCard">
-
-  <div className="reviewWrapper">
-
-    <h2>
-      Review Your Booking
-    </h2>
-
-    <p className="reviewText">
-      Please review your meeting details before confirming your discovery call.
-    </p>
-
-    <div className="reviewCard">
-
-      <div className="reviewRow">
-        <span>Date</span>
-
-        <strong>
-          {selectedDate?.toLocaleDateString("en-IN", {
-            weekday: "long",
-            day: "numeric",
-            month: "long",
-            year: "numeric",
-          })}
-        </strong>
-      </div>
-
-      <div className="reviewRow">
-        <span>Time</span>
-        <strong>{selectedTime}</strong>
-      </div>
-
-      <div className="reviewRow">
-        <span>Meeting</span>
-        <strong>30 Minutes</strong>
-      </div>
-
-      <div className="reviewRow">
-        <span>Platform</span>
-        <strong>Google Meet</strong>
-      </div>
-
-      <hr />
-
-      <div className="reviewRow">
-        <span>Name</span>
-        <strong>{name || "-"}</strong>
-      </div>
-
-      <div className="reviewRow">
-        <span>Email</span>
-        <strong>{email || "-"}</strong>
-      </div>
-
-      <div className="reviewRow">
-        <span>Phone</span>
-        <strong>{phone || "-"}</strong>
-      </div>
-
-      <div className="reviewRow">
-        <span>Company</span>
-        <strong>{company || "-"}</strong>
-      </div>
-
-      <div className="reviewRow">
-        <span>Service</span>
-        <strong>{service || "-"}</strong>
-      </div>
-
-      <div className="reviewRow">
-        <span>Budget</span>
-        <strong>{budget || "-"}</strong>
-      </div>
-
-      <div className="reviewRow">
-
-        <span>Project Details</span>
-
-        <p>
-          {message
-            ? message
-            : "No additional project details provided."}
-        </p>
-
-      </div>
-
-    </div>
-
-    <div className="reviewButtons">
-
-      <button
-        className="backButton"
-        onClick={() => setStep(2)}
-      >
-        ← Back
-      </button>
-
-      <button
-  className="submitButton"
-  onClick={confirmBooking}
->
-  Confirm Booking
-</button>
-
-    </div>
-
-  </div>
-
-</div>
-
-
-
-) : step === 4 ? (
-
-  <div className="bookingCard successBookingCard">
-
-    <div className="successWrapper">
-
-      <div className="successIcon">
-  ✓
-</div>
-
-      <h2>Booking Confirmed</h2>
-
-      <p className="successText">
-        Thank you for scheduling a discovery call with LeviconX.
-        We've received your request and a confirmation email is
-        on its way.
-      </p>
-
-      <div className="successCard">
-
-        <div className="successRow">
-          <span>Date</span>
-          <strong>
-            {selectedDate?.toLocaleDateString("en-IN", {
-              weekday: "long",
-              day: "numeric",
-              month: "long",
-              year: "numeric",
-            })}
-          </strong>
-        </div>
-
-        <div className="successRow">
-          <span>Time</span>
-          <strong>{selectedTime}</strong>
-        </div>
-
-        <div className="successRow">
-          <span>Duration</span>
-          <strong>30 Minutes</strong>
-        </div>
-
-        <div className="successRow">
-          <span>Platform</span>
-          <strong>Google Meet</strong>
-        </div>
-
-      </div>
-
-      <div className="successButtons">
-
-        <button
-          className="backButton"
-          onClick={() => setStep(1)}
+          <span className={styles.pill}>
+            <i /> Contact
+          </span>
+
+          <h1 className={styles.h1}>
+            Tell us about your <span>website.</span>
+          </h1>
+
+          <p className={styles.lead}>
+            Share a few details and we will get back to you on WhatsApp or email. Prefer to
+            chat right now? Use the links below.
+          </p>
+
+          <div className={styles.cards}>
+            <a className={styles.info} href={WHATSAPP} target="_blank" rel="noopener noreferrer">
+              <span className={styles.icon}>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                  <path
+                    d="M4 20l1.2-4.2A8 8 0 1 1 8.4 18.9L4 20Z"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    strokeLinejoin="round"
+                  />
+                  <path
+                    d="M9 9.5c.4 2.6 2.6 4.8 5.5 5.5l1.2-1.3-2-1-.9.6c-.8-.4-1.6-1.2-2-2l.6-.9-1-2L9 9.5Z"
+                    fill="currentColor"
+                  />
+                </svg>
+              </span>
+              <span className={styles.infoText}>
+                <small>WhatsApp</small>
+                <strong>+91 96544 53575</strong>
+              </span>
+            </a>
+
+            <a className={styles.info} href={`mailto:${EMAIL}`}>
+              <span className={styles.icon}>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                  <rect x="3" y="5" width="18" height="14" rx="3" stroke="currentColor" strokeWidth="2" />
+                  <path d="M4 7l8 6 8-6" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+                </svg>
+              </span>
+              <span className={styles.infoText}>
+                <small>Email</small>
+                <strong>{EMAIL}</strong>
+              </span>
+            </a>
+
+            <div className={styles.info}>
+              <span className={styles.icon}>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                  <path
+                    d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21Z"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    strokeLinejoin="round"
+                  />
+                  <circle cx="12" cy="9.5" r="2.5" stroke="currentColor" strokeWidth="2" />
+                </svg>
+              </span>
+              <span className={styles.infoText}>
+                <small>Location</small>
+                <strong>Delhi, India</strong>
+              </span>
+            </div>
+          </div>
+
+          <div className={styles.social}>
+            <a href={INSTAGRAM} target="_blank" rel="noopener noreferrer" aria-label="Levicon on Instagram">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                <rect x="3" y="3" width="18" height="18" rx="5.5" stroke="currentColor" strokeWidth="2" />
+                <circle cx="12" cy="12" r="4" stroke="currentColor" strokeWidth="2" />
+                <circle cx="17.2" cy="6.8" r="1.2" fill="currentColor" />
+              </svg>
+            </a>
+            <a href={FACEBOOK} target="_blank" rel="noopener noreferrer" aria-label="Levicon on Facebook">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M13.5 21v-7.5h2.6l.5-3.2h-3.1V8.2c0-.9.3-1.6 1.7-1.6h1.5V3.8c-.3 0-1.2-.1-2.2-.1-2.3 0-3.8 1.4-3.8 3.9v2.7H8v3.2h2.7V21h2.8Z" />
+              </svg>
+            </a>
+          </div>
+        </motion.div>
+
+        {/* ---------------- RIGHT ---------------- */}
+        <motion.div
+          className={styles.card}
+          initial={{ opacity: 0, y: 60 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 1, ease: EASE, delay: 0.15 }}
         >
-          Book Another Call
-        </button>
+          {status === "sent" ? (
+            <motion.div
+              className={styles.done}
+              initial={{ opacity: 0, scale: 0.94 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ duration: 0.6, ease: EASE }}
+            >
+              <span className={styles.check}>
+                <svg width="30" height="30" viewBox="0 0 24 24" fill="none">
+                  <path
+                    d="M5 12.5l4.5 4.5L19 7.5"
+                    stroke="currentColor"
+                    strokeWidth="2.6"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
+                </svg>
+              </span>
 
-        <a
-          href="/"
-          className="homeButton"
-        >
-          Back to Home
-        </a>
+              <h2>Thank you, {form.name.trim().split(" ")[0] || "friend"}!</h2>
+              <p>
+                We have received your message and will get back to you soon on WhatsApp or
+                email.
+              </p>
 
+              <div className={styles.doneBtns}>
+                <a className={styles.send} href={WHATSAPP} target="_blank" rel="noopener noreferrer">
+                  Chat on WhatsApp
+                </a>
+                <a className={styles.ghost} href="/">
+                  Back to home
+                </a>
+              </div>
+            </motion.div>
+          ) : (
+            <form onSubmit={onSubmit} noValidate>
+              <h2 className={styles.formTitle}>Start your project</h2>
+              <p className={styles.formSub}>It takes about a minute. Fields marked * are required.</p>
+
+              {/* hidden field for bots */}
+              <input
+                type="text"
+                name="company_website"
+                value={form.trap}
+                onChange={(e) => set("trap", e.target.value)}
+                className={styles.trap}
+                tabIndex={-1}
+                autoComplete="off"
+                aria-hidden="true"
+              />
+
+              <div className={styles.two}>
+                <div className={styles.field}>
+                  <label htmlFor="name">Your name *</label>
+                  <input
+                    id="name"
+                    type="text"
+                    placeholder="Full name"
+                    value={form.name}
+                    onChange={(e) => set("name", e.target.value)}
+                    className={errors.name ? styles.bad : ""}
+                    autoComplete="name"
+                  />
+                  {errors.name && <span className={styles.err}>{errors.name}</span>}
+                </div>
+
+                <div className={styles.field}>
+                  <label htmlFor="email">Email *</label>
+                  <input
+                    id="email"
+                    type="email"
+                    placeholder="you@example.com"
+                    value={form.email}
+                    onChange={(e) => set("email", e.target.value)}
+                    className={errors.email ? styles.bad : ""}
+                    autoComplete="email"
+                  />
+                  {errors.email && <span className={styles.err}>{errors.email}</span>}
+                </div>
+              </div>
+
+              <div className={styles.two}>
+                <div className={styles.field}>
+                  <label htmlFor="phone">Phone / WhatsApp *</label>
+                  <input
+                    id="phone"
+                    type="tel"
+                    placeholder="+91 98765 43210"
+                    value={form.phone}
+                    onChange={(e) => set("phone", e.target.value)}
+                    className={errors.phone ? styles.bad : ""}
+                    autoComplete="tel"
+                  />
+                  {errors.phone && <span className={styles.err}>{errors.phone}</span>}
+                </div>
+
+                <div className={styles.field}>
+                  <label htmlFor="company">Company</label>
+                  <input
+                    id="company"
+                    type="text"
+                    placeholder="Your brand or company"
+                    value={form.company}
+                    onChange={(e) => set("company", e.target.value)}
+                    autoComplete="organization"
+                  />
+                </div>
+              </div>
+
+              <div className={styles.field}>
+                <span className={styles.label}>What do you need? *</span>
+                <div className={styles.chips} role="radiogroup" aria-label="What do you need?">
+                  {SERVICES.map((s) => (
+                    <button
+                      type="button"
+                      key={s}
+                      role="radio"
+                      aria-checked={form.service === s}
+                      className={`${styles.chip} ${form.service === s ? styles.chipOn : ""}`}
+                      onClick={() => set("service", s)}
+                    >
+                      {s}
+                    </button>
+                  ))}
+                </div>
+                {errors.service && <span className={styles.err}>{errors.service}</span>}
+              </div>
+
+              <div className={styles.field}>
+                <label htmlFor="budget">Budget (optional)</label>
+                <select
+                  id="budget"
+                  value={form.budget}
+                  onChange={(e) => set("budget", e.target.value)}
+                >
+                  <option value="">Select a range</option>
+                  {BUDGETS.map((b) => (
+                    <option key={b}>{b}</option>
+                  ))}
+                </select>
+              </div>
+
+              <div className={styles.field}>
+                <label htmlFor="message">Project details</label>
+                <textarea
+                  id="message"
+                  rows={4}
+                  placeholder="Tell us about your business and what you want to build..."
+                  value={form.message}
+                  onChange={(e) => set("message", e.target.value)}
+                />
+              </div>
+
+              {status === "error" && (
+                <div className={styles.errBox}>
+                  Something went wrong while sending. Please try again, or message us directly on{" "}
+                  <a href={WHATSAPP} target="_blank" rel="noopener noreferrer">
+                    WhatsApp
+                  </a>{" "}
+                  or at {EMAIL}.
+                </div>
+              )}
+
+              <button type="submit" className={styles.send} disabled={status === "sending"}>
+                {status === "sending" ? "Sending..." : "Send message"}
+                {status !== "sending" && (
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                    <path
+                      d="M7 17L17 7M17 7H9M17 7V15"
+                      stroke="currentColor"
+                      strokeWidth="2"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    />
+                  </svg>
+                )}
+              </button>
+            </form>
+          )}
+        </motion.div>
       </div>
-
-    </div>
-
-  </div>
-
-) : null}
-
-</section>
-
-</main>
-
-);
+    </main>
+  );
 }
