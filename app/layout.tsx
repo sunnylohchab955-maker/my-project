@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import "./globals.css";
 import Header from "./components/Header";
 import Footer from "./components/Footer";
-import FloatingContact from "./components/FloatingContact";
+
 import { Playfair_Display, Inter } from "next/font/google";
 import Providers from "./providers";
 
@@ -16,10 +16,12 @@ const inter = Inter({
   variable: "--font-body",
 });
 
+
 export const metadata: Metadata = {
-  title: "LeviconX | Web Design & Devlopment",
-  description: "Creative Agency",
+  title: "LeviconX | Website Development & Custom Dashboards",
+  description:"LeviconX builds high-performance websites, e-commerce platforms and custom dashboards./ ",
 };
+
 
 export default function RootLayout({
   children,
@@ -28,13 +30,13 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en" className={`${playfair.variable} ${inter.variable}`}>
-      <body>
+  <body suppressHydrationWarning>
   <Providers>
 
              <Header />  
         {children}
 
-<FloatingContact />
+
  <Footer />
  </Providers>
       </body>
